@@ -1,0 +1,95 @@
+{
+  "generated_at_utc": "2026-12-04T09:51:18+00:00",
+  "silver_input_path": "data/silver/online_retail_silver.parquet",
+  "model_backward_compatibility_audit": {
+    "model_file": "best_lightgbm_optuna_v5.pkl",
+    "model_type": "Booster",
+    "num_features": 11,
+    "feature_names": [
+      "Column_0",
+      "Column_1",
+      "Column_2",
+      "Column_3",
+      "Column_4",
+      "Column_5",
+      "Column_6",
+      "Column_7",
+      "Column_8",
+      "Column_9",
+      "Column_10"
+    ],
+    "uses_positional_numpy_names": true
+  },
+  "reconciliation": {
+    "silver": {
+      "silver_product_tx_rows": 1021128,
+      "silver_unique_skus": 4721,
+      "gross_quantity": 11187774,
+      "return_quantity": 467739,
+      "gross_revenue": 19642692.15,
+      "return_value": 716425.97,
+      "net_quantity": 10720035,
+      "net_revenue": 18926266.18
+    },
+    "daily": {
+      "gross_quantity": 11187774,
+      "return_quantity": 467739,
+      "net_quantity": 10720035,
+      "gross_revenue": 19642692.15,
+      "return_value": 716425.97,
+      "net_revenue": 18926266.18
+    },
+    "weekly": {
+      "gross_quantity": 11187774,
+      "return_quantity": 467739,
+      "net_quantity": 10720035,
+      "gross_revenue": 19642692.150000006,
+      "return_value": 716425.9700000002,
+      "net_revenue": 18926266.18
+    },
+    "all_matched": true
+  },
+  "datasets": {
+    "daily_demand_features": {
+      "rows": 535118,
+      "cols": 45,
+      "unique_skus": 4721,
+      "date_min": "2009-12-01",
+      "date_max": "2011-12-09"
+    },
+    "weekly_demand_features": {
+      "rows": 323951,
+      "cols": 24,
+      "unique_skus": 4721,
+      "unique_weeks": 106,
+      "week_min": "2009-11-30",
+      "week_max": "2011-12-05",
+      "zero_sales_week_ratio": 0.394526,
+      "imputed_zero_ratio": 0.390287
+    },
+    "weekly_demand_features_calendar_fixed": {
+      "rows": 323951,
+      "cols": 95,
+      "num_forecast_safe_features": 73,
+      "unique_skus": 4721,
+      "unique_weeks": 106,
+      "zero_sales_week_ratio": 0.394526,
+      "continuity_gap_count": 0,
+      "leakage_sanity_test_passed": true
+    }
+  },
+  "target_distribution": {
+    "non_null_count": 319230,
+    "null_count_last_week_per_sku": 4721,
+    "zero_target_ratio": 0.400254,
+    "mean": 33.8125,
+    "std": 146.4767,
+    "min": 0,
+    "p25": 0.0,
+    "median": 2.0,
+    "p75": 23.0,
+    "p95": 156.0,
+    "p99": 457.0,
+    "max": 19165
+  }
+}

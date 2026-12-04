@@ -1,0 +1,96 @@
+feature_name,data_type,description,formula,feature_category,available_at_forecast_time,leakage_risk
+sku,String,Định danh/mốc thời gian sku,Kế thừa trực tiếp từ Silver/Grid,identifier,true,none
+clean_description,String,Định danh/mốc thời gian clean_description,Kế thừa trực tiếp từ Silver/Grid,identifier,true,none
+week_start,Date,Định danh/mốc thời gian week_start,Kế thừa trực tiếp từ Silver/Grid,identifier,true,none
+week_end,Date,Định danh/mốc thời gian week_end,Kế thừa trực tiếp từ Silver/Grid,identifier,true,none
+weekly_gross_demand,Int64,Chỉ số quan sát thực tế tại tuần t (weekly_gross_demand),Tổng hợp tuần từ Silver/Daily,current_week_actual,false,do_not_use_unshifted_for_t
+weekly_return_quantity,Int64,Chỉ số quan sát thực tế tại tuần t (weekly_return_quantity),Tổng hợp tuần từ Silver/Daily,current_week_actual,false,do_not_use_unshifted_for_t
+weekly_net_demand,Int64,Chỉ số quan sát thực tế tại tuần t (weekly_net_demand),Tổng hợp tuần từ Silver/Daily,current_week_actual,false,do_not_use_unshifted_for_t
+weekly_gross_revenue,Float64,Chỉ số quan sát thực tế tại tuần t (weekly_gross_revenue),Tổng hợp tuần từ Silver/Daily,current_week_actual,false,do_not_use_unshifted_for_t
+weekly_return_value,Float64,Chỉ số quan sát thực tế tại tuần t (weekly_return_value),Tổng hợp tuần từ Silver/Daily,current_week_actual,false,do_not_use_unshifted_for_t
+weekly_net_revenue,Float64,Chỉ số quan sát thực tế tại tuần t (weekly_net_revenue),Tổng hợp tuần từ Silver/Daily,current_week_actual,false,do_not_use_unshifted_for_t
+weekly_transaction_count,Int64,Chỉ số quan sát thực tế tại tuần t (weekly_transaction_count),Tổng hợp tuần từ Silver/Daily,current_week_actual,false,do_not_use_unshifted_for_t
+weekly_invoice_count,Int64,Chỉ số quan sát thực tế tại tuần t (weekly_invoice_count),Tổng hợp tuần từ Silver/Daily,current_week_actual,false,do_not_use_unshifted_for_t
+weekly_customer_count,Int64,Chỉ số quan sát thực tế tại tuần t (weekly_customer_count),Tổng hợp tuần từ Silver/Daily,current_week_actual,false,do_not_use_unshifted_for_t
+active_selling_days,Int8,Chỉ số quan sát thực tế tại tuần t (active_selling_days),Tổng hợp tuần từ Silver/Daily,current_week_actual,false,do_not_use_unshifted_for_t
+avg_daily_demand,Float64,Chỉ số quan sát thực tế tại tuần t (avg_daily_demand),Tổng hợp tuần từ Silver/Daily,current_week_actual,false,do_not_use_unshifted_for_t
+avg_unit_price,Float64,Chỉ số quan sát thực tế tại tuần t (avg_unit_price),Tổng hợp tuần từ Silver/Daily,current_week_actual,false,do_not_use_unshifted_for_t
+weekly_b2b_qty,Int64,Chỉ số quan sát thực tế tại tuần t (weekly_b2b_qty),Tổng hợp tuần từ Silver/Daily,current_week_actual,false,do_not_use_unshifted_for_t
+weekly_guest_qty,Int64,Chỉ số quan sát thực tế tại tuần t (weekly_guest_qty),Tổng hợp tuần từ Silver/Daily,current_week_actual,false,do_not_use_unshifted_for_t
+is_observed,Boolean,Chỉ số quan sát thực tế tại tuần t (is_observed),Tổng hợp tuần từ Silver/Daily,current_week_actual,false,do_not_use_unshifted_for_t
+is_active_sku,Boolean,Chỉ số quan sát thực tế tại tuần t (is_active_sku),Tổng hợp tuần từ Silver/Daily,current_week_actual,false,do_not_use_unshifted_for_t
+is_zero_sales_week,Boolean,Chỉ số quan sát thực tế tại tuần t (is_zero_sales_week),Tổng hợp tuần từ Silver/Daily,current_week_actual,false,do_not_use_unshifted_for_t
+is_imputed_zero,Boolean,Chỉ số quan sát thực tế tại tuần t (is_imputed_zero),Tổng hợp tuần từ Silver/Daily,current_week_actual,false,do_not_use_unshifted_for_t
+first_observed_week,Date,Định danh/mốc thời gian first_observed_week,Kế thừa trực tiếp từ Silver/Grid,identifier,true,none
+last_observed_week,Date,Định danh/mốc thời gian last_observed_week,Kế thừa trực tiếp từ Silver/Grid,identifier,true,none
+iso_year,Int32,Đặc trưng lịch/mùa vụ tuần: iso_year,Tính từ Thứ Năm giữa tuần (week_start + 3d),calendar,true,none
+iso_week,Int8,Đặc trưng lịch/mùa vụ tuần: iso_week,Tính từ Thứ Năm giữa tuần (week_start + 3d),calendar,true,none
+year,Int32,Đặc trưng lịch/mùa vụ tuần: year,Tính từ Thứ Năm giữa tuần (week_start + 3d),calendar,true,none
+month,Int8,Đặc trưng lịch/mùa vụ tuần: month,Tính từ Thứ Năm giữa tuần (week_start + 3d),calendar,true,none
+quarter,Int8,Đặc trưng lịch/mùa vụ tuần: quarter,Tính từ Thứ Năm giữa tuần (week_start + 3d),calendar,true,none
+week_of_month,Int8,Đặc trưng lịch/mùa vụ tuần: week_of_month,Tính từ Thứ Năm giữa tuần (week_start + 3d),calendar,true,none
+is_month_start_week,Boolean,Đặc trưng lịch/mùa vụ tuần: is_month_start_week,Tính từ Thứ Năm giữa tuần (week_start + 3d),calendar,true,none
+is_month_end_week,Boolean,Đặc trưng lịch/mùa vụ tuần: is_month_end_week,Tính từ Thứ Năm giữa tuần (week_start + 3d),calendar,true,none
+is_quarter_start_week,Boolean,Đặc trưng lịch/mùa vụ tuần: is_quarter_start_week,Tính từ Thứ Năm giữa tuần (week_start + 3d),calendar,true,none
+is_quarter_end_week,Boolean,Đặc trưng lịch/mùa vụ tuần: is_quarter_end_week,Tính từ Thứ Năm giữa tuần (week_start + 3d),calendar,true,none
+sku_age_weeks,Int32,Đặc trưng sản phẩm tích lũy Point-in-Time (<= t-1): sku_age_weeks,Expanding cum_sum().shift(1).over('sku'),product_expanding,true,none
+week_of_quarter,Int8,Đặc trưng lịch/mùa vụ tuần: week_of_quarter,Tính từ Thứ Năm giữa tuần (week_start + 3d),calendar,true,none
+week_sin,Float64,Đặc trưng lịch/mùa vụ tuần: week_sin,Tính từ Thứ Năm giữa tuần (week_start + 3d),calendar,true,none
+week_cos,Float64,Đặc trưng lịch/mùa vụ tuần: week_cos,Tính từ Thứ Năm giữa tuần (week_start + 3d),calendar,true,none
+month_sin,Float64,Đặc trưng lịch/mùa vụ tuần: month_sin,Tính từ Thứ Năm giữa tuần (week_start + 3d),calendar,true,none
+month_cos,Float64,Đặc trưng lịch/mùa vụ tuần: month_cos,Tính từ Thứ Năm giữa tuần (week_start + 3d),calendar,true,none
+lag_1,Float64,Độ trễ doanh số 1 tuần trước,weekly_gross_demand.shift(1).over('sku'),lag,true,none
+lag_2,Float64,Độ trễ doanh số 2 tuần trước,weekly_gross_demand.shift(2).over('sku'),lag,true,none
+lag_3,Float64,Độ trễ doanh số 3 tuần trước,weekly_gross_demand.shift(3).over('sku'),lag,true,none
+lag_4,Float64,Độ trễ doanh số 4 tuần trước,weekly_gross_demand.shift(4).over('sku'),lag,true,none
+lag_8,Float64,Độ trễ doanh số 8 tuần trước,weekly_gross_demand.shift(8).over('sku'),lag,true,none
+lag_12,Float64,Độ trễ doanh số 12 tuần trước,weekly_gross_demand.shift(12).over('sku'),lag,true,none
+lag_13,Float64,Độ trễ doanh số 13 tuần trước,weekly_gross_demand.shift(13).over('sku'),lag,true,none
+lag_26,Float64,Độ trễ doanh số 26 tuần trước,weekly_gross_demand.shift(26).over('sku'),lag,true,none
+lag_52,Float64,Độ trễ doanh số 52 tuần trước,weekly_gross_demand.shift(52).over('sku'),lag,true,none
+rolling_mean_4,Float64,Thống kê trượt quá khứ (đã shift 1 tuần): rolling_mean_4,shift(1).rolling_*(w).over('sku'),rolling,true,none
+rolling_mean_8,Float64,Thống kê trượt quá khứ (đã shift 1 tuần): rolling_mean_8,shift(1).rolling_*(w).over('sku'),rolling,true,none
+rolling_mean_12,Float64,Thống kê trượt quá khứ (đã shift 1 tuần): rolling_mean_12,shift(1).rolling_*(w).over('sku'),rolling,true,none
+rolling_mean_26,Float64,Thống kê trượt quá khứ (đã shift 1 tuần): rolling_mean_26,shift(1).rolling_*(w).over('sku'),rolling,true,none
+rolling_std_4,Float64,Thống kê trượt quá khứ (đã shift 1 tuần): rolling_std_4,shift(1).rolling_*(w).over('sku'),rolling,true,none
+rolling_std_8,Float64,Thống kê trượt quá khứ (đã shift 1 tuần): rolling_std_8,shift(1).rolling_*(w).over('sku'),rolling,true,none
+rolling_std_12,Float64,Thống kê trượt quá khứ (đã shift 1 tuần): rolling_std_12,shift(1).rolling_*(w).over('sku'),rolling,true,none
+rolling_std_26,Float64,Thống kê trượt quá khứ (đã shift 1 tuần): rolling_std_26,shift(1).rolling_*(w).over('sku'),rolling,true,none
+rolling_max_4,Float64,Thống kê trượt quá khứ (đã shift 1 tuần): rolling_max_4,shift(1).rolling_*(w).over('sku'),rolling,true,none
+rolling_max_8,Float64,Thống kê trượt quá khứ (đã shift 1 tuần): rolling_max_8,shift(1).rolling_*(w).over('sku'),rolling,true,none
+rolling_max_12,Float64,Thống kê trượt quá khứ (đã shift 1 tuần): rolling_max_12,shift(1).rolling_*(w).over('sku'),rolling,true,none
+rolling_max_26,Float64,Thống kê trượt quá khứ (đã shift 1 tuần): rolling_max_26,shift(1).rolling_*(w).over('sku'),rolling,true,none
+rolling_min_4,Float64,Thống kê trượt quá khứ (đã shift 1 tuần): rolling_min_4,shift(1).rolling_*(w).over('sku'),rolling,true,none
+rolling_min_8,Float64,Thống kê trượt quá khứ (đã shift 1 tuần): rolling_min_8,shift(1).rolling_*(w).over('sku'),rolling,true,none
+rolling_min_12,Float64,Thống kê trượt quá khứ (đã shift 1 tuần): rolling_min_12,shift(1).rolling_*(w).over('sku'),rolling,true,none
+rolling_min_26,Float64,Thống kê trượt quá khứ (đã shift 1 tuần): rolling_min_26,shift(1).rolling_*(w).over('sku'),rolling,true,none
+rolling_sum_4,Float64,Thống kê trượt quá khứ (đã shift 1 tuần): rolling_sum_4,shift(1).rolling_*(w).over('sku'),rolling,true,none
+rolling_sum_8,Float64,Thống kê trượt quá khứ (đã shift 1 tuần): rolling_sum_8,shift(1).rolling_*(w).over('sku'),rolling,true,none
+rolling_sum_12,Float64,Thống kê trượt quá khứ (đã shift 1 tuần): rolling_sum_12,shift(1).rolling_*(w).over('sku'),rolling,true,none
+rolling_sum_26,Float64,Thống kê trượt quá khứ (đã shift 1 tuần): rolling_sum_26,shift(1).rolling_*(w).over('sku'),rolling,true,none
+rolling_median_8,Float64,Thống kê trượt quá khứ (đã shift 1 tuần): rolling_median_8,shift(1).rolling_*(w).over('sku'),rolling,true,none
+nonzero_sales_ratio_4,Float64,Đặc trưng nhu cầu ngắt quãng quá khứ (<= t-1): nonzero_sales_ratio_4,Tính trên chuỗi đã dịch lùi 1 tuần,intermittent,true,none
+nonzero_sales_ratio_8,Float64,Đặc trưng nhu cầu ngắt quãng quá khứ (<= t-1): nonzero_sales_ratio_8,Tính trên chuỗi đã dịch lùi 1 tuần,intermittent,true,none
+nonzero_sales_ratio_12,Float64,Đặc trưng nhu cầu ngắt quãng quá khứ (<= t-1): nonzero_sales_ratio_12,Tính trên chuỗi đã dịch lùi 1 tuần,intermittent,true,none
+sku_cum_sales,Float64,Đặc trưng sản phẩm tích lũy Point-in-Time (<= t-1): sku_cum_sales,Expanding cum_sum().shift(1).over('sku'),product_expanding,true,none
+sku_cum_active_weeks,Int32,Đặc trưng sản phẩm tích lũy Point-in-Time (<= t-1): sku_cum_active_weeks,Expanding cum_sum().shift(1).over('sku'),product_expanding,true,none
+rolling_cv_4,Float64,Thống kê trượt quá khứ (đã shift 1 tuần): rolling_cv_4,shift(1).rolling_*(w).over('sku'),rolling,true,none
+rolling_cv_8,Float64,Thống kê trượt quá khứ (đã shift 1 tuần): rolling_cv_8,shift(1).rolling_*(w).over('sku'),rolling,true,none
+rolling_cv_12,Float64,Thống kê trượt quá khứ (đã shift 1 tuần): rolling_cv_12,shift(1).rolling_*(w).over('sku'),rolling,true,none
+rolling_cv_26,Float64,Thống kê trượt quá khứ (đã shift 1 tuần): rolling_cv_26,shift(1).rolling_*(w).over('sku'),rolling,true,none
+rolling_return_rate_4,Float64,Thống kê trượt quá khứ (đã shift 1 tuần): rolling_return_rate_4,shift(1).rolling_*(w).over('sku'),rolling,true,none
+rolling_b2b_ratio_4,Float64,Thống kê trượt quá khứ (đã shift 1 tuần): rolling_b2b_ratio_4,shift(1).rolling_*(w).over('sku'),rolling,true,none
+demand_change_1w,Float64,Biến thiên xu hướng nhu cầu quá khứ: demand_change_1w,Hiệu độ trễ thuần <= t-1,trend,true,none
+demand_change_4w,Float64,Biến thiên xu hướng nhu cầu quá khứ: demand_change_4w,Hiệu độ trễ thuần <= t-1,trend,true,none
+rolling_trend_4_vs_8,Float64,Thống kê trượt quá khứ (đã shift 1 tuần): rolling_trend_4_vs_8,shift(1).rolling_*(w).over('sku'),rolling,true,none
+weeks_since_last_sale,Int32,Đặc trưng nhu cầu ngắt quãng quá khứ (<= t-1): weeks_since_last_sale,Tính trên chuỗi đã dịch lùi 1 tuần,intermittent,true,none
+zero_sales_streak,Int32,Đặc trưng nhu cầu ngắt quãng quá khứ (<= t-1): zero_sales_streak,Tính trên chuỗi đã dịch lùi 1 tuần,intermittent,true,none
+average_demand_when_active,Float64,Đặc trưng nhu cầu ngắt quãng quá khứ (<= t-1): average_demand_when_active,Tính trên chuỗi đã dịch lùi 1 tuần,intermittent,true,none
+demand_interval_mean,Float64,Đặc trưng nhu cầu ngắt quãng quá khứ (<= t-1): demand_interval_mean,Tính trên chuỗi đã dịch lùi 1 tuần,intermittent,true,none
+sku_sales_frequency,Float64,Đặc trưng sản phẩm tích lũy Point-in-Time (<= t-1): sku_sales_frequency,Expanding cum_sum().shift(1).over('sku'),product_expanding,true,none
+sku_expanding_mean,Float64,Đặc trưng sản phẩm tích lũy Point-in-Time (<= t-1): sku_expanding_mean,Expanding cum_sum().shift(1).over('sku'),product_expanding,true,none
+sku_expanding_cv,Float64,Đặc trưng sản phẩm tích lũy Point-in-Time (<= t-1): sku_expanding_cv,Expanding cum_sum().shift(1).over('sku'),product_expanding,true,none
+target_weekly_demand,Int64,Biến mục tiêu/nhãn tương lai target_weekly_demand,weekly_gross_demand.shift(-1).over('sku'),target,false,target_only
+target_week_start,Date,Biến mục tiêu/nhãn tương lai target_week_start,weekly_gross_demand.shift(-1).over('sku'),target,false,target_only
+target_week_end,Date,Biến mục tiêu/nhãn tương lai target_week_end,weekly_gross_demand.shift(-1).over('sku'),target,false,target_only
+forecast_horizon,Int8,Biến mục tiêu/nhãn tương lai forecast_horizon,weekly_gross_demand.shift(-1).over('sku'),target,false,target_only
