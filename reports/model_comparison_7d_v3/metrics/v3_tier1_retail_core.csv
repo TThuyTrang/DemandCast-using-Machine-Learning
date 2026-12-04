@@ -1,0 +1,13 @@
+scope,n_skus,model_name,daily_mae,daily_rmse,daily_wape_pct,daily_acc_pct,daily_bias,cum_7d_mae,cum_7d_rmse,cum_7d_wape_pct,cum_7d_acc_pct,cum_7d_bias
+Active Retail Catalog (959 SKUs),959,LGBM_L1_Retail (Pooled L1),14.5595,39.7128,71.81,28.19,-10.2068,77.885,170.4801,54.88,45.12,-71.4479
+Active Retail Catalog (959 SKUs),959,LGBM_Tweedie_Retail_v3 (Pooled),14.4406,35.7817,71.23,28.77,-4.6019,57.8679,129.6943,40.78,59.22,-32.2131
+Active Retail Catalog (959 SKUs),959,XGB_Tweedie_Retail_v3 (Pooled),14.1781,34.7159,69.93,30.07,-3.3123,55.2355,121.2715,38.92,61.08,-23.1864
+Active Retail Catalog (959 SKUs),959,Ensemble_Retail_v3 (LGBM+XGB),14.2488,35.0653,70.28,29.72,-3.9571,56.0524,124.2407,39.5,60.5,-27.6997
+Class A Active Retail,406,LGBM_L1_Retail (Pooled L1),26.3474,59.1946,68.42,31.58,-18.1468,138.4209,254.5392,51.35,48.65,-127.0277
+Class A Active Retail,406,LGBM_Tweedie_Retail_v3 (Pooled),25.6044,53.3365,66.49,33.51,-9.0448,103.8192,193.6623,38.51,61.49,-63.3139
+Class A Active Retail,406,XGB_Tweedie_Retail_v3 (Pooled),25.026,51.661,64.98,35.02,-6.2836,98.1249,180.4602,36.4,63.6,-43.9854
+Class A Active Retail,406,Ensemble_Retail_v3 (LGBM+XGB),25.1836,52.2142,65.39,34.61,-7.6642,99.881,185.1367,37.05,62.95,-53.6496
+Top 50 Active Retail SKUs,50,LGBM_L1_Retail (Pooled L1),72.3641,133.3519,68.71,31.29,-54.09,396.8902,580.9586,53.84,46.16,-378.6303
+Top 50 Active Retail SKUs,50,LGBM_Tweedie_Retail_v3 (Pooled),67.7436,119.5147,64.32,35.68,-31.0661,289.6363,438.2769,39.29,60.71,-217.4626
+Top 50 Active Retail SKUs,50,XGB_Tweedie_Retail_v3 (Pooled),64.8486,115.0147,61.58,38.42,-22.3734,265.1554,404.3624,35.97,64.03,-156.614
+Top 50 Active Retail SKUs,50,Ensemble_Retail_v3 (LGBM+XGB),65.7741,116.6158,62.45,37.55,-26.7198,272.9292,417.0495,37.02,62.98,-187.0383

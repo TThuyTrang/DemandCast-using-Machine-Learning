@@ -1,0 +1,9 @@
+hierarchy_level,n_groups,model_type,cum_7d_mae,cum_7d_rmse,cum_7d_wape_pct,cum_7d_acc_pct,cum_7d_bias,top50_groups_wape_pct,top50_groups_acc_pct,bottom_up_store_wape_pct,bottom_up_store_acc_pct,bottom_up_store_bias
+SKU Direct 7D (959 Active),959,Product_Family_7D_Model (Direct 7D Tweedie),54.63,117.92,38.49,61.51,-14.05,34.31,65.69,14.05,85.95,-13475.9
+5-digit Product Family,919,Product_Family_7D_Model (Direct 7D Tweedie),56.25,119.95,37.98,62.02,-13.68,33.54,66.46,13.87,86.13,-12569.4
+3-digit Product Line,66,Product_Family_7D_Model (Direct 7D Tweedie),464.54,855.82,22.53,77.47,-341.72,22.24,77.76,17.06,82.94,-22553.4
+2-digit Department,23,Product_Family_7D_Model (Direct 7D Tweedie),1733.06,4809.6,29.29,70.71,-1648.1,29.29,70.71,27.85,72.15,-37906.2
+5-digit Product Family (Bottom-Up SKU v3),919,Pooled_SKU_Ensemble_v3 (Bottom-Up),57.91,128.03,39.1,60.9,-28.91,39.1,60.9,,,
+3-digit Product Line (Bottom-Up SKU v3),66,Pooled_SKU_Ensemble_v3 (Bottom-Up),486.95,899.9,23.61,76.39,-402.49,23.61,76.39,,,
+2-digit Department (Bottom-Up SKU v3),23,Pooled_SKU_Ensemble_v3 (Bottom-Up),1228.17,3580.13,20.76,79.24,-1154.96,20.76,79.24,,,
+Total Store Retail 7D (Bottom-Up SKU v3),1,Pooled_SKU_Ensemble_v3 (Bottom-Up),26673.18,34106.16,19.6,80.4,-26564.05,19.6,80.4,19.6,80.4,-26564.0
