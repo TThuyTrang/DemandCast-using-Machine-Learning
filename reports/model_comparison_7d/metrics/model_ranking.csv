@@ -1,0 +1,5 @@
+model_name,wape_pct,cum_7d_wape_pct,mae,rmse,bias,rank_wape,rank_cum_7d_wape,rank_mae,rank_rmse,rank_abs_bias,avg_rank
+xgboost,88.9,54.16,11.7731,40.1144,-0.7766,1,1,1,2,3,1.6
+random_forest,89.5,55.45,11.853,39.9372,-0.6777,2,2,2,1,2,1.8
+linear_regression,102.24,61.72,13.5407,40.8272,0.9187,3,3,3,3,4,3.2
+baseline,111.71,64.07,14.7942,52.8081,-0.0727,4,4,4,4,1,3.4

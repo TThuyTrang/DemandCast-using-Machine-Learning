@@ -1,0 +1,99 @@
+{
+  "generated_at_utc": "2026-12-04T09:28:47+00:00",
+  "random_seed": 42,
+  "strategy": "Direct Multi-Horizon Forecasting (H=1..7)",
+  "horizons": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "warmup_days": 28,
+  "embargo_days": 7,
+  "sku_eligibility_train_only": {
+    "train_cutoff_date": "2011-09-30",
+    "min_train_active_days": 150,
+    "min_train_total_qty": 500,
+    "min_last_train_sale_date": "2011-07-01",
+    "eligible_sku_count": 988,
+    "train_revenue_coverage_pct": 71.2,
+    "train_qty_coverage_pct": 68.09
+  },
+  "splits": {
+    "train": {
+      "rows": 575355,
+      "unique_skus": 988,
+      "unique_origins": 634,
+      "origin_min": "2009-12-29",
+      "origin_max": "2011-09-23"
+    },
+    "val": {
+      "rows": 27664,
+      "unique_skus": 988,
+      "unique_origins": 28,
+      "origin_min": "2011-10-01",
+      "origin_max": "2011-10-28"
+    },
+    "test": {
+      "rows": 27664,
+      "unique_skus": 988,
+      "unique_origins": 28,
+      "origin_min": "2011-11-05",
+      "origin_max": "2011-12-02"
+    }
+  },
+  "common_features": [
+    "origin_sales_qty",
+    "lag_1",
+    "lag_2",
+    "lag_3",
+    "lag_7",
+    "lag_14",
+    "lag_21",
+    "lag_28",
+    "rolling_mean_7d",
+    "rolling_std_7d",
+    "rolling_max_7d",
+    "nonzero_ratio_7d",
+    "rolling_mean_14d",
+    "rolling_std_14d",
+    "rolling_max_14d",
+    "nonzero_ratio_14d",
+    "rolling_mean_28d",
+    "rolling_std_28d",
+    "rolling_max_28d",
+    "nonzero_ratio_28d",
+    "avg_unit_price",
+    "price_ratio_28d",
+    "rolling_return_rate_14d",
+    "rolling_b2b_ratio_14d",
+    "days_since_last_sale",
+    "sku_expanding_mean",
+    "sku_expanding_nonzero_rate",
+    "origin_dow",
+    "origin_month",
+    "origin_day_of_month",
+    "origin_is_weekend",
+    "origin_dow_sin",
+    "origin_dow_cos",
+    "origin_month_sin",
+    "origin_month_cos",
+    "origin_is_uk_peak"
+  ],
+  "target_calendar_features": [
+    "target_dow",
+    "target_month",
+    "target_day_of_month",
+    "target_is_weekend",
+    "target_is_saturday",
+    "target_dow_sin",
+    "target_dow_cos",
+    "target_month_sin",
+    "target_month_cos",
+    "target_is_uk_peak"
+  ],
+  "prepared_dataset_path": "reports/model_comparison_7d/metadata/prepared_7d_dataset.parquet"
+}
