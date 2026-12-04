@@ -1,0 +1,8 @@
+slice,model,n_windows,mean_7d_actual,mean_7d_pred,cum_7d_wape_pct,cum_7d_acc_pct,cum_7d_rmse,mean_7d_bias_units,total_sum_bias_units,relative_bias_pct
+Top 50 Canonical (Profile),v3_XGB_Tweedie_Retail (Pooled),1400,737.21,580.6,35.97,64.03,404.36,-156.61,-219259.6,-21.24
+Top 50 Canonical (Profile),v3_Direct_7D (Model C),1400,737.21,618.96,34.52,65.48,391.7,-118.25,-165545.8,-16.04
+Class A Active (406 SKUs),v3_XGB_Tweedie_Retail (Pooled),11368,269.57,225.59,36.4,63.6,180.46,-43.99,-500026.3,-16.32
+Class A Active (406 SKUs),v3_Direct_7D (Model C),11368,269.57,241.44,35.52,64.48,174.6,-28.14,-319839.7,-10.44
+Active Catalog (959 SKUs),v3_XGB_Tweedie_Retail (Pooled),26852,141.92,118.73,38.92,61.08,121.27,-23.19,-622600.5,-16.34
+Active Catalog (959 SKUs),v3_Direct_7D (Model C),26852,141.92,128.37,38.38,61.62,117.73,-13.55,-363760.4,-9.55
+Top 50 Direct-7D Rank (NB14),v3_Direct_7D (Model C),1400,737.21,620.1,34.19,65.81,390.49,-117.11,-163949.4,-15.89

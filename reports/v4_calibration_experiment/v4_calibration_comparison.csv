@@ -1,0 +1,37 @@
+slice,model_name,daily_wape_pct,cum_7d_wape_pct,cum_7d_acc_pct,cum_7d_rmse,cum_7d_bias_units,cum_7d_rel_bias_pct
+1. Top 50 Active Retail SKUs,v3_Direct_7D (Audited),,34.52,65.48,391.7,-118.25,-16.04
+1. Top 50 Active Retail SKUs,v3_XGB_Tweedie_Retail (Baseline),61.58,35.97,64.03,404.36,-156.61,-21.24
+1. Top 50 Active Retail SKUs,v4_XGB_Calib_Affine,61.53,36.01,63.99,403.38,-155.28,-21.06
+1. Top 50 Active Retail SKUs,v4_XGB_Calib_ABC_H,62.34,38.35,61.65,430.33,-207.76,-28.18
+1. Top 50 Active Retail SKUs,v4_LGBM_Calib_Affine,64.05,39.0,61.0,434.32,-214.52,-29.1
+1. Top 50 Active Retail SKUs,v3_LGBM_Tweedie_Retail (Baseline),64.32,39.29,60.71,438.28,-217.46,-29.5
+1. Top 50 Active Retail SKUs,v4_XGB_Calib_H1_H7,62.86,39.86,60.14,444.52,-231.66,-31.42
+1. Top 50 Active Retail SKUs,v4_LGBM_Calib_ABC_H,65.52,42.41,57.59,465.95,-258.05,-35.0
+1. Top 50 Active Retail SKUs,v4_LGBM_Calib_H1_H7,66.58,45.0,55.0,488.08,-288.01,-39.07
+2. Class A Active Retail (406 SKUs),v3_Direct_7D (Audited),,35.52,64.48,174.6,-28.14,-10.44
+2. Class A Active Retail (406 SKUs),v3_XGB_Tweedie_Retail (Baseline),64.98,36.4,63.6,180.46,-43.99,-16.32
+2. Class A Active Retail (406 SKUs),v4_XGB_Calib_Affine,64.62,37.11,62.89,181.65,-51.93,-19.26
+2. Class A Active Retail (406 SKUs),v4_XGB_Calib_ABC_H,65.19,38.08,61.92,190.7,-62.59,-23.22
+2. Class A Active Retail (406 SKUs),v3_LGBM_Tweedie_Retail (Baseline),66.49,38.51,61.49,193.66,-63.31,-23.49
+2. Class A Active Retail (406 SKUs),v4_LGBM_Calib_Affine,66.06,39.38,60.62,194.09,-71.54,-26.54
+2. Class A Active Retail (406 SKUs),v4_XGB_Calib_H1_H7,65.51,39.48,60.52,197.22,-73.15,-27.13
+2. Class A Active Retail (406 SKUs),v4_LGBM_Calib_ABC_H,67.23,41.43,58.57,206.8,-81.9,-30.38
+2. Class A Active Retail (406 SKUs),v4_LGBM_Calib_H1_H7,67.86,43.33,56.67,215.62,-91.31,-33.87
+3. Active Retail Catalog (959 SKUs),v3_Direct_7D (Audited),,38.38,61.62,117.73,-13.55,-9.55
+3. Active Retail Catalog (959 SKUs),v3_XGB_Tweedie_Retail (Baseline),69.93,38.92,61.08,121.27,-23.19,-16.34
+3. Active Retail Catalog (959 SKUs),v4_XGB_Calib_ABC_H,69.8,40.77,59.23,128.05,-34.55,-24.34
+3. Active Retail Catalog (959 SKUs),v3_LGBM_Tweedie_Retail (Baseline),71.23,40.78,59.22,129.69,-32.21,-22.7
+3. Active Retail Catalog (959 SKUs),v4_XGB_Calib_Affine,68.76,40.87,59.13,122.85,-33.24,-23.43
+3. Active Retail Catalog (959 SKUs),v4_XGB_Calib_H1_H7,70.09,41.79,58.21,132.11,-38.53,-27.15
+3. Active Retail Catalog (959 SKUs),v4_LGBM_Calib_Affine,69.98,43.19,56.81,130.93,-43.09,-30.36
+3. Active Retail Catalog (959 SKUs),v4_LGBM_Calib_ABC_H,71.59,43.74,56.26,138.41,-43.44,-30.61
+3. Active Retail Catalog (959 SKUs),v4_LGBM_Calib_H1_H7,72.11,45.19,54.81,143.95,-47.1,-33.19
+4. Bottom-Up Total Store (7D),v3_Direct_7D (Audited),,13.62,86.38,26328.02,-12991.44,-9.55
+4. Bottom-Up Total Store (7D),v3_XGB_Tweedie_Retail (Baseline),,16.84,83.16,32100.66,-22235.73,-16.34
+4. Bottom-Up Total Store (7D),v3_LGBM_Tweedie_Retail (Baseline),,22.7,77.3,36684.21,-30892.36,-22.7
+4. Bottom-Up Total Store (7D),v4_XGB_Calib_Affine,,23.43,76.57,39626.86,-31881.88,-23.43
+4. Bottom-Up Total Store (7D),v4_XGB_Calib_ABC_H,,24.34,75.66,39476.5,-33129.65,-24.34
+4. Bottom-Up Total Store (7D),v4_XGB_Calib_H1_H7,,27.15,72.85,42442.12,-36954.46,-27.15
+4. Bottom-Up Total Store (7D),v4_LGBM_Calib_Affine,,30.36,69.64,45996.97,-41321.52,-30.36
+4. Bottom-Up Total Store (7D),v4_LGBM_Calib_ABC_H,,30.61,69.39,45590.88,-41658.18,-30.61
+4. Bottom-Up Total Store (7D),v4_LGBM_Calib_H1_H7,,33.19,66.81,48684.42,-45172.27,-33.19
