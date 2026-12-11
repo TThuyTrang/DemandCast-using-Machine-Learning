@@ -1,0 +1,50 @@
+{
+  "project": "CDIO_DemandForecast",
+  "selected_by": "Lowest validation MAE (then validation RMSE)",
+  "model_name": "Random Forest",
+  "forecast_horizon_days": 7,
+  "strategy": "recursive_7_day",
+  "target": "DailyQuantity",
+  "target_definition": "Observed positive gross units sold per SKU and calendar day",
+  "negative_prediction_handling": "clip_to_zero_before_scoring_and_display",
+  "rounding": "not rounded for evaluation; optional for inventory display",
+  "features": [
+    "StockCode",
+    "day_of_week",
+    "month",
+    "is_weekend",
+    "lag_1",
+    "lag_7",
+    "lag_14",
+    "rolling_mean_7",
+    "rolling_mean_14"
+  ],
+  "stockcode_encoding": "OneHotEncoder fitted in pipeline only on allowed training period",
+  "date_split": {
+    "train_end": "2011-10-14",
+    "validation_start": "2011-10-15",
+    "validation_end": "2011-11-11",
+    "test_start": "2011-11-12",
+    "test_end": "2011-12-09"
+  },
+  "evaluation": "four non-overlapping 7-day forecasts for each of validation and test, observed history only before each origin",
+  "test_fit_period": "train+validation",
+  "deployment_fit_period": "all observed data after final test reporting",
+  "baseline": "seasonal naive same weekday from preceding 7 observed days",
+  "selected_sku_count": 50,
+  "data_last_day": "2011-12-09",
+  "preprocessing_limitations": [
+    "Filled zero means no recorded gross sales, not necessarily no demand",
+    "Some days have no sales anywhere in the source",
+    "The final date may be partially observed",
+    "No stockout, promotion, or stock-on-hand history in dataset"
+  ],
+  "library_versions": {
+    "python": "3.13.7",
+    "pandas": "3.1.0",
+    "numpy": "2.5.4",
+    "scikit_learn": "1.9.1",
+    "xgboost": "3.4.1",
+    "joblib": "1.6.0"
+  }
+}

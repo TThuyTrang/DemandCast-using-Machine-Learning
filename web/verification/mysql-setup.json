@@ -1,0 +1,90 @@
+{
+  "database": "retailiq",
+  "connection": "PASS",
+  "server_version": "8.4.9",
+  "before": {
+    "counts": {
+      "forecast_runs": 0,
+      "products": 0
+    },
+    "sku_collations": [
+      {
+        "TABLE_NAME": "products",
+        "COLUMN_NAME": "sku",
+        "COLLATION_NAME": "utf8mb4_0900_ai_ci"
+      }
+    ],
+    "balances_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "initialized_inventory": 0
+  },
+  "alignment": "PASS: empty root tables, no drop",
+  "commands": [
+    {
+      "command": "init-db",
+      "status": "PASS"
+    },
+    {
+      "command": "seed-data",
+      "status": "PASS"
+    },
+    {
+      "command": "seed-data",
+      "status": "PASS"
+    }
+  ],
+  "after": {
+    "counts": {
+      "daily_sales": 36656,
+      "forecast_results": 0,
+      "forecast_runs": 0,
+      "inventory": 50,
+      "inventory_settings": 50,
+      "products": 50,
+      "stock_movements": 0
+    },
+    "sku_collations": [
+      {
+        "TABLE_NAME": "daily_sales",
+        "COLUMN_NAME": "sku",
+        "COLLATION_NAME": "utf8mb4_unicode_ci"
+      },
+      {
+        "TABLE_NAME": "forecast_results",
+        "COLUMN_NAME": "sku",
+        "COLLATION_NAME": "utf8mb4_unicode_ci"
+      },
+      {
+        "TABLE_NAME": "inventory",
+        "COLUMN_NAME": "sku",
+        "COLLATION_NAME": "utf8mb4_unicode_ci"
+      },
+      {
+        "TABLE_NAME": "inventory_settings",
+        "COLUMN_NAME": "sku",
+        "COLLATION_NAME": "utf8mb4_unicode_ci"
+      },
+      {
+        "TABLE_NAME": "products",
+        "COLUMN_NAME": "sku",
+        "COLLATION_NAME": "utf8mb4_unicode_ci"
+      },
+      {
+        "TABLE_NAME": "stock_movements",
+        "COLUMN_NAME": "sku",
+        "COLLATION_NAME": "utf8mb4_unicode_ci"
+      }
+    ],
+    "balances_sha256": "14dbf2aeb819eabcf27449e77f469257d80ec2638b83c47ce6a42556df7e9a3e",
+    "initialized_inventory": 0
+  },
+  "tables": {
+    "daily_sales": "InnoDB",
+    "forecast_results": "InnoDB",
+    "forecast_runs": "InnoDB",
+    "inventory": "InnoDB",
+    "inventory_settings": "InnoDB",
+    "products": "InnoDB",
+    "stock_movements": "InnoDB"
+  },
+  "status": "PASS"
+}

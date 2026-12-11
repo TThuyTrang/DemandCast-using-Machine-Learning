@@ -1,0 +1,15 @@
+{
+  "database_unchanged": true,
+  "backend_and_ml_unchanged": true,
+  "changed_frontend": [
+    "retailiq\\templates\\alerts.html",
+    "retailiq\\templates\\analytics.html",
+    "retailiq\\templates\\base.html",
+    "retailiq\\templates\\dashboard.html",
+    "retailiq\\templates\\forecast.html",
+    "retailiq\\templates\\inventory.html",
+    "retailiq\\static\\css\\polish.css",
+    "retailiq\\static\\js\\app.js"
+  ],
+  "status": "PASS"
+}

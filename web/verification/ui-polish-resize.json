@@ -1,0 +1,170 @@
+[
+  {
+    "path": "/",
+    "width": 390,
+    "height": 844,
+    "client": 375,
+    "scroll": 375
+  },
+  {
+    "path": "/",
+    "width": 768,
+    "height": 1024,
+    "client": 753,
+    "scroll": 753
+  },
+  {
+    "path": "/",
+    "width": 1366,
+    "height": 900,
+    "client": 1351,
+    "scroll": 1351
+  },
+  {
+    "path": "/",
+    "width": 1440,
+    "height": 1000,
+    "client": 1425,
+    "scroll": 1425
+  },
+  {
+    "path": "/products",
+    "width": 390,
+    "height": 844,
+    "client": 375,
+    "scroll": 375
+  },
+  {
+    "path": "/products",
+    "width": 768,
+    "height": 1024,
+    "client": 753,
+    "scroll": 753
+  },
+  {
+    "path": "/products",
+    "width": 1366,
+    "height": 900,
+    "client": 1351,
+    "scroll": 1351
+  },
+  {
+    "path": "/products",
+    "width": 1440,
+    "height": 1000,
+    "client": 1425,
+    "scroll": 1425
+  },
+  {
+    "path": "/forecast?sku=21212",
+    "width": 390,
+    "height": 844,
+    "client": 375,
+    "scroll": 375
+  },
+  {
+    "path": "/forecast?sku=21212",
+    "width": 768,
+    "height": 1024,
+    "client": 753,
+    "scroll": 753
+  },
+  {
+    "path": "/forecast?sku=21212",
+    "width": 1366,
+    "height": 900,
+    "client": 1351,
+    "scroll": 1351
+  },
+  {
+    "path": "/forecast?sku=21212",
+    "width": 1440,
+    "height": 1000,
+    "client": 1425,
+    "scroll": 1425
+  },
+  {
+    "path": "/inventory",
+    "width": 390,
+    "height": 844,
+    "client": 375,
+    "scroll": 375
+  },
+  {
+    "path": "/inventory",
+    "width": 768,
+    "height": 1024,
+    "client": 753,
+    "scroll": 753
+  },
+  {
+    "path": "/inventory",
+    "width": 1366,
+    "height": 900,
+    "client": 1351,
+    "scroll": 1351
+  },
+  {
+    "path": "/inventory",
+    "width": 1440,
+    "height": 1000,
+    "client": 1425,
+    "scroll": 1425
+  },
+  {
+    "path": "/alerts",
+    "width": 390,
+    "height": 844,
+    "client": 375,
+    "scroll": 375
+  },
+  {
+    "path": "/alerts",
+    "width": 768,
+    "height": 1024,
+    "client": 753,
+    "scroll": 753
+  },
+  {
+    "path": "/alerts",
+    "width": 1366,
+    "height": 900,
+    "client": 1351,
+    "scroll": 1351
+  },
+  {
+    "path": "/alerts",
+    "width": 1440,
+    "height": 1000,
+    "client": 1425,
+    "scroll": 1425
+  },
+  {
+    "path": "/analytics",
+    "width": 390,
+    "height": 844,
+    "client": 1425,
+    "scroll": 1425
+  },
+  {
+    "path": "/analytics",
+    "width": 768,
+    "height": 1024,
+    "client": 753,
+    "scroll": 753
+  },
+  {
+    "path": "/analytics",
+    "width": 1366,
+    "height": 900,
+    "client": 1351,
+    "scroll": 1351
+  },
+  {
+    "path": "/analytics",
+    "width": 1440,
+    "height": 1000,
+    "client": 1425,
+    "scroll": 1425
+  }
+]

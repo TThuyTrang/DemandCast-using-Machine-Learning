@@ -1,0 +1,95 @@
+{
+  "before": {
+    "counts": {
+      "daily_sales": 36656,
+      "forecast_results": 7,
+      "forecast_runs": 1,
+      "inventory": 50,
+      "inventory_settings": 50,
+      "products": 50,
+      "stock_movements": 5
+    },
+    "sku_collations": [
+      {
+        "TABLE_NAME": "daily_sales",
+        "COLUMN_NAME": "sku",
+        "COLLATION_NAME": "utf8mb4_unicode_ci"
+      },
+      {
+        "TABLE_NAME": "forecast_results",
+        "COLUMN_NAME": "sku",
+        "COLLATION_NAME": "utf8mb4_unicode_ci"
+      },
+      {
+        "TABLE_NAME": "inventory",
+        "COLUMN_NAME": "sku",
+        "COLLATION_NAME": "utf8mb4_unicode_ci"
+      },
+      {
+        "TABLE_NAME": "inventory_settings",
+        "COLUMN_NAME": "sku",
+        "COLLATION_NAME": "utf8mb4_unicode_ci"
+      },
+      {
+        "TABLE_NAME": "products",
+        "COLUMN_NAME": "sku",
+        "COLLATION_NAME": "utf8mb4_unicode_ci"
+      },
+      {
+        "TABLE_NAME": "stock_movements",
+        "COLUMN_NAME": "sku",
+        "COLLATION_NAME": "utf8mb4_unicode_ci"
+      }
+    ],
+    "balances_sha256": "307075f24b53bc860c30c9560682081ee7962d5824fc5f5c7aac51ee76c19db4",
+    "initialized_inventory": 1
+  },
+  "after": {
+    "counts": {
+      "daily_sales": 36656,
+      "forecast_results": 7,
+      "forecast_runs": 1,
+      "inventory": 50,
+      "inventory_settings": 50,
+      "products": 50,
+      "stock_movements": 5
+    },
+    "sku_collations": [
+      {
+        "TABLE_NAME": "daily_sales",
+        "COLUMN_NAME": "sku",
+        "COLLATION_NAME": "utf8mb4_unicode_ci"
+      },
+      {
+        "TABLE_NAME": "forecast_results",
+        "COLUMN_NAME": "sku",
+        "COLLATION_NAME": "utf8mb4_unicode_ci"
+      },
+      {
+        "TABLE_NAME": "inventory",
+        "COLUMN_NAME": "sku",
+        "COLLATION_NAME": "utf8mb4_unicode_ci"
+      },
+      {
+        "TABLE_NAME": "inventory_settings",
+        "COLUMN_NAME": "sku",
+        "COLLATION_NAME": "utf8mb4_unicode_ci"
+      },
+      {
+        "TABLE_NAME": "products",
+        "COLUMN_NAME": "sku",
+        "COLLATION_NAME": "utf8mb4_unicode_ci"
+      },
+      {
+        "TABLE_NAME": "stock_movements",
+        "COLUMN_NAME": "sku",
+        "COLLATION_NAME": "utf8mb4_unicode_ci"
+      }
+    ],
+    "balances_sha256": "307075f24b53bc860c30c9560682081ee7962d5824fc5f5c7aac51ee76c19db4",
+    "initialized_inventory": 1
+  },
+  "operational_data_unchanged": true,
+  "pytest_exit_code": 0,
+  "status": "PASS"
+}

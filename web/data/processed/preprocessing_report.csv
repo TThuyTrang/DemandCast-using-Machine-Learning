@@ -1,0 +1,45 @@
+﻿Section,Metric,Value,Action,Explanation
+Read,Rows | Year 2009-2010,525461,Giữ nguyên,Số dòng Excel gốc
+Read,Rows | Year 2010-2011,541910,Giữ nguyên,Số dòng Excel gốc
+Merge,Original rows,1067371,Giữ nguyên Excel,Tổng số dòng hai sheet
+Merge,Verified overlapping copies,22523,Loại một bản sao,Đối chiếu cả 8 cột và số lần lặp
+Merge,Merged rows,1044848,Giữ để phân tích,Không loại trùng nội bộ
+Merge,Internal exact duplicate rows,11812,Giữ nguyên,Chưa đủ căn cứ coi tất cả là lỗi
+Quality flag,Invoice thiếu/không phải mã số bán hoặc C,6,Ghi nhận để kiểm tra,Các dấu hiệu có thể chồng lấn
+Quality flag,Hóa đơn tiền tố C,19165,Ghi nhận để kiểm tra,Các dấu hiệu có thể chồng lấn
+Quality flag,Quantity âm,22557,Ghi nhận để kiểm tra,Các dấu hiệu có thể chồng lấn
+Quality flag,Quantity = 0,0,Ghi nhận để kiểm tra,Các dấu hiệu có thể chồng lấn
+Quality flag,Price âm,5,Ghi nhận để kiểm tra,Các dấu hiệu có thể chồng lấn
+Quality flag,Price = 0,6024,Ghi nhận để kiểm tra,Các dấu hiệu có thể chồng lấn
+Quality flag,StockCode ngoài mẫu hàng phổ biến,5992,Ghi nhận để kiểm tra,Các dấu hiệu có thể chồng lấn
+Quality flag,InvoiceDate thiếu/không hợp lệ,0,Ghi nhận để kiểm tra,Các dấu hiệu có thể chồng lấn
+Quality flag,Description thiếu,4275,Ghi nhận để kiểm tra,Các dấu hiệu có thể chồng lấn
+Quality flag,Customer ID thiếu,235287,Ghi nhận để kiểm tra,Các dấu hiệu có thể chồng lấn
+Gross sales,Rows included,1014945,Đưa vào gross sales,"Quantity>0, Price>0, Invoice số, không C, SKU 5 số+0–2 chữ, ngày hợp lệ"
+Gross sales,Rows excluded,29903,Không đưa vào gross sales,Giữ nguyên các dòng trong DataFrame hợp nhất
+Gross sales,Gross units,11221670,Dùng làm nhãn quan sát,Không tự trừ hoàn trả theo ngày
+Outlier audit,AbsQuantity > observed P99.9,927,Không tự xóa,Ngưỡng động=600.0
+Outlier audit,Price > observed P99.9,1045,Không tự xóa,Ngưỡng động=214.5879200000316
+Outlier audit,AbsQuantity = 80995,2,Rà soát nghiệp vụ,EDA có cặp +80.995 và -80.995; không tự cộng trừ vào cùng ngày
+Outlier audit,C invoice AND negative Quantity,19164,Phân loại riêng,Không tự đồng nhất hóa đơn C và trả hàng
+Outlier audit,Negative Quantity without C,3393,Phân loại riêng,Có thể là điều chỉnh/hàng thiếu/hỏng
+Exclusive exclusion,Hóa đơn C,19165,Không đưa vào gross sales,Thứ tự ưu tiên để không đếm trùng
+Exclusive exclusion,StockCode ngoài mẫu,4708,Không đưa vào gross sales,Thứ tự ưu tiên để không đếm trùng
+Exclusive exclusion,Quantity không dương/thiếu,3393,Không đưa vào gross sales,Thứ tự ưu tiên để không đếm trùng
+Exclusive exclusion,Price không dương/thiếu,2636,Không đưa vào gross sales,Thứ tự ưu tiên để không đếm trùng
+Exclusive exclusion,Invoice không phải mã số bán,1,Không đưa vào gross sales,Thứ tự ưu tiên để không đếm trùng
+Aggregation,Observed StockCode-Date rows,529744,Cộng Quantity,Mỗi StockCode–Date đúng một dòng
+Aggregation,Quantity difference after groupby,0,Kiểm tra bằng nhau,Kỳ vọng = 0
+Time split,Train end,2011-10-14,Khóa mốc,Mọi tiêu chí chọn SKU dựa trên ngày <= mốc này
+Time split,Validation range,2011-10-15 → 2011-11-11,Giữ lại để đánh giá,"28 ngày, không dùng để chọn SKU"
+Time split,Test range,2011-11-12 → 2011-12-09,Giữ lại để đánh giá,"28 ngày, không dùng để chọn SKU"
+Selection,Candidate SKUs from train,1214,Áp dụng tiêu chí,Ngưỡng lịch sử/hoạt động và tính gần đây
+Selection,Selected SKUs,50,Chọn theo thứ hạng train,Không dùng số liệu validation/test để xếp hạng
+Calendar,Product-day rows,36656,Tạo trục ngày liên tục,Từ ngày bán đầu tiên của từng SKU
+Calendar,Imputed zero rows,9159,Điền 0 quan sát,KHÔNG đồng nghĩa 0 nhu cầu thật
+Calendar,Global no-sales dates,135,Cảnh báo,Có thể đóng cửa/thiếu dữ liệu
+Validation,All assertions,PASS,Được phép xuất file,"Kiểm tra khóa, số lượng, thời gian và tổng lượng bán"
+Validation,Selected SKU gross units,1564597,Đối chiếu khớp,Bằng tổng từ các ngày có phát sinh bán
+Export,daily_sales_50_skus.csv,36656,Ghi CSV UTF-8-SIG,Đường dẫn tương đối data/processed/
+Export,selected_50_skus.csv,50,Ghi CSV UTF-8-SIG,Đường dẫn tương đối data/processed/
+Export,daily_sales_quality_flags.csv,36656,Ghi CSV UTF-8-SIG,Đường dẫn tương đối data/processed/
