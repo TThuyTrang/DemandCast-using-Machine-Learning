@@ -1,0 +1,1 @@
+(() => {try {const theme=localStorage.getItem('retailiq-theme')||'dark';document.documentElement.dataset.bsTheme=theme==='light'?'light':'dark';if(localStorage.getItem('retailiq-sidebar')==='collapsed')document.documentElement.classList.add('sidebar-collapsed');}catch(e){/* storage is optional */}})();

@@ -1,0 +1,19 @@
+<div class="modal fade" id="stock-modal" tabindex="-1" aria-labelledby="stock-modal-title" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered"><div class="modal-content"><form id="stock-form">
+    <div class="modal-header"><div><div class="eyebrow">INVENTORY TRANSACTION</div><h2 class="modal-title fs-5" id="stock-modal-title">Ghi nhận giao dịch kho</h2></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button></div>
+    <div class="modal-body">
+      <p id="stock-modal-product" class="muted"></p>
+      <label class="form-label" for="stock-kind">Loại giao dịch</label>
+      <select id="stock-kind" class="form-select" required><option value="initial">Nhập tồn kho ban đầu</option><option value="receipt">Nhập hàng</option><option value="issue">Xuất hàng</option><option value="adjustment">Điều chỉnh về số dư mới</option></select>
+      <label class="form-label mt-3" for="stock-quantity" id="stock-quantity-label">Số lượng (đơn vị)</label>
+      <input id="stock-quantity" type="number" min="0" max="100000000" step="1" class="form-control" required>
+      <p class="field-hint" id="stock-quantity-hint">Điều chỉnh sẽ đặt lại số dư; nhập/xuất sẽ cộng/trừ số lượng.</p>
+      <div id="stock-simulation-wrap" class="form-check mt-3"><input class="form-check-input" type="checkbox" id="stock-simulated"><label class="form-check-label" for="stock-simulated">Dữ liệu mô phỏng dùng cho kiểm thử/demo</label><p class="field-hint">Nhãn được lưu trong nhật ký ban đầu và áp dụng cho mọi giao dịch sau của SKU. Chỉ bỏ chọn khi nhập số dư thực tế đã kiểm kê.</p></div>
+      <label class="form-label mt-3" for="stock-note">Ghi chú / lý do</label>
+      <textarea id="stock-note" class="form-control" rows="3" minlength="3" maxlength="480" required placeholder="Ví dụ: Kiểm kê và nhập số dư ban đầu"></textarea>
+      <div class="notice compact mt-3">Giao dịch sẽ cập nhật tồn kho và lưu nhật ký trong cùng một transaction MySQL.</div>
+      <div class="form-error" id="stock-error" role="alert" hidden></div>
+    </div>
+    <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button><button class="btn btn-primary" id="confirm-stock" type="submit">Xác nhận giao dịch</button></div>
+  </form></div></div>
+</div>

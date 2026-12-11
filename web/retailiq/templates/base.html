@@ -1,0 +1,40 @@
+{% from 'components.html' import icon %}
+<!doctype html>
+<html lang="vi" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token }}"><meta name="theme-color" content="#0c111b">
+  <meta name="description" content="RetailIQ — phân tích bán hàng lịch sử, dự báo Machine Learning và quản lý tồn kho MySQL.">
+  <title>{{ title }} · RetailIQ</title>
+  <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+  <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/polish.css') }}">
+</head>
+<body data-page="{{ page|default('error') }}">
+<a class="skip-link" href="#main-content">Đến nội dung chính</a>
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+<aside class="sidebar" id="sidebar" aria-label="Điều hướng chính">
+  <button class="icon-button sidebar-close" id="sidebar-close" aria-label="Đóng điều hướng">{{ icon('close') }}</button>
+  <a class="brand" href="/" aria-label="RetailIQ trang chủ"><span class="brand-mark">{{ icon('grid') }}</span><span class="brand-text">Retail<span>IQ</span><small>RETAIL INTELLIGENCE</small></span></a>
+  <div class="workspace"><span class="workspace-avatar">R</span><div><strong>CDIO Workspace</strong><small>Online Retail II</small></div><span class="workspace-tag">EDU</span></div>
+  <div class="nav-label">WORKSPACE</div>
+  {# Sau buổi demo, đặt danh sách này thành [] để hiện lại đủ mục. #}
+  {% set hidden_demo_nav = [] %}
+  <nav>{% for key, href, label, glyph in nav if key not in hidden_demo_nav %}<a class="nav-item {{ 'active' if page == key else '' }}" href="{{ href }}" title="{{ label }}" {% if page == key %}aria-current="page"{% endif %}>{{ icon(glyph) }}<span>{{ label }}</span>{% if key == 'forecast' %}<em>AI</em>{% endif %}</a>{% endfor %}</nav>
+  <div class="sidebar-bottom"><div class="model-status"><span class="status-dot"></span><div><strong>v3_Direct_7D_Raw</strong><small>DemandCast v3.0_clean · 48 Features</small></div>{{ icon('spark') }}</div><button class="nav-item help-trigger" aria-label="Hướng dẫn demo" data-bs-toggle="modal" data-bs-target="#help-modal">{{ icon('help') }}<span>Hướng dẫn demo</span></button><div class="sidebar-user"><span class="user-avatar">IQ</span><div><strong>Nhóm CDIO</strong><small>Demand Forecasting Project</small></div><span class="tiny-dot"></span></div></div>
+</aside>
+<div class="app-shell">
+  <header class="topbar"><div class="topbar-left"><button id="sidebar-toggle" class="icon-button" aria-label="Thu gọn hoặc mở thanh điều hướng" aria-controls="sidebar" aria-expanded="true">{{ icon('menu') }}</button><span class="breadcrumb-text"><span class="breadcrumb-root">Workspace</span>{{ icon('chevron') }} <strong>{{ title }}</strong></span></div><div class="topbar-right"><form class="global-search" action="/products" role="search">{{ icon('search') }}<input name="q" aria-label="Tìm sản phẩm" placeholder="Tìm mã SKU, sản phẩm…"><kbd>↵</kbd></form><button class="icon-button" id="theme-toggle" aria-label="Chuyển giao diện sáng hoặc tối" title="Sáng / tối">{{ icon('sun') }}</button><div class="notification-wrap"><button class="icon-button" id="notifications-toggle" aria-label="Thông báo hệ thống" aria-controls="notifications-panel" aria-expanded="false">{{ icon('bell') }}<span class="notification-dot"></span></button><div id="notifications-panel" class="notification-panel panel" hidden><strong>Trạng thái hệ thống</strong><p id="notification-status">Đang kiểm tra…</p><a href="/inventory">Xem kết nối tồn kho {{ icon('arrow') }}</a><a href="/analytics">Xem phương pháp ML {{ icon('arrow') }}</a></div></div><span class="topbar-divider"></span><span class="top-avatar" title="CDIO Workspace">K</span></div></header>
+  <main id="main-content" class="main-content" tabindex="-1" aria-busy="true">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="app-footer"><span>RetailIQ <span class="muted">/</span> CDIO Demand Forecasting</span><span>Online Retail II · Historical data, thoughtful decisions.</span></footer>
+</div>
+<div id="toast-region" class="toast-container position-fixed bottom-0 end-0 p-3"></div>
+<div class="modal fade" id="help-modal" tabindex="-1" aria-labelledby="help-title" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content"><div class="modal-header"><h2 class="modal-title fs-5" id="help-title">Chào mừng đến RetailIQ</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button></div><div class="modal-body help-body"><p>Website tích hợp trực tiếp <strong>DemandCast v3.0_clean</strong> (<code>NB01 → NB13</code>) đọc chỉ-đọc từ <code>data/3_gold/</code>, <code>configs/</code> và <code>reports/</code> ở thư mục gốc. Dữ liệu bán hàng kết thúc ngày <strong>09/12/2011</strong>.</p><ol><li>Mở <a href="/products">Sản phẩm</a> để xem Top 50 Canonical SKUs kèm phân nhóm ABC-XYZ, ổn định NB11 (AX/AY/AZ) và ROP NB13.</li><li>Mở <a href="/forecast">AI Forecast</a>, chọn SKU và cửa sổ kiểm định để chạy suy luận trực tiếp bằng <code>v3_direct_7d_best.json</code> (48 đặc trưng Gold).</li><li>Mở <a href="/analytics">Model Analytics</a> để kiểm chứng đầy đủ Benchmark NB04–NB08 và các thí nghiệm khoa học NB09–NB12 kèm biểu đồ PNG trực tiếp từ <code>reports/</code>.</li><li>Mở <a href="/inventory">Quản lý tồn kho</a> và <a href="/alerts">Cảnh báo &amp; nhập hàng</a> để xem chiến lược Seasonal Asymmetric ML ROP (NB13) và vận hành kho MySQL.</li><li>Khởi chạy trực tiếp bằng <code>uv run python web/app.py</code>.</li></ol><div class="notice">Mọi tệp trong <code>data/</code>, <code>configs/</code> và <code>reports/</code> được truy cập ở chế độ chỉ đọc (Read-Only), bảo toàn 100% SHA-256 của dữ liệu Gold.</div></div></div></div></div>
+<script src="{{ url_for('static', filename='vendor/bootstrap.bundle.min.js') }}" defer></script>
+<script src="{{ url_for('static', filename='vendor/chart.umd.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</body></html>

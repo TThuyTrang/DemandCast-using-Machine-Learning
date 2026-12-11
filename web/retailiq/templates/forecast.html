@@ -1,0 +1,39 @@
+{% extends 'base.html' %}{% from 'components.html' import icon, kpi %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow"><span class="status-dot"></span> MACHINE LEARNING STUDIO · DEMANDCAST V3.0_CLEAN</div><h1>Nhìn trước 7 ngày<span class="title-dot">.</span></h1><p>Suy luận trực tiếp bằng mô hình vô địch <code>v3_direct_7d_best.json</code> trên bộ 48 đặc trưng Gold.</p></div><span class="badge-soft violet">{{ icon('spark') }} v3_DIRECT_7D_RAW · 48 FEATURES</span></div>
+<div class="notice historical-notice">{{ icon('clock') }}<div><strong>DemandCast v3.0_clean · Suy luận trực tiếp từ <code>v3_direct_7d_best.json</code></strong><p>Dự báo trực tiếp 7 ngày tới từ bộ 48 đặc trưng điểm-thời-gian của <code>data/3_gold/gold_sku_daily.parquet</code> (Read-Only), phân bổ biên dạng theo ngày và đối chiếu trực tiếp với nhu cầu thực tế <code>target_raw</code> trên 28 cửa sổ kiểm định.</p></div></div>
+<div class="forecast-layout">
+  <section class="panel forecast-config"><div class="panel-heading"><div><h2>Thiết lập dự báo</h2><p>Từ artifact gốc <code>v3_direct_7d_best.json</code></p></div>{{ icon('spark') }}</div>
+    <form id="forecast-form">
+      <label for="forecast-sku" class="form-label" id="forecast-sku-label">Sản phẩm cần phân tích</label>
+      <div class="sku-picker" id="sku-picker">
+        <select id="forecast-sku" class="form-select" required aria-label="Sản phẩm"><option value="">Đang tải 50 SKU…</option></select>
+        <button type="button" class="sku-picker-toggle" id="sku-picker-toggle" aria-haspopup="dialog" aria-expanded="false" aria-controls="sku-picker-popup" hidden><span class="sku-picker-symbol">{{ icon('box') }}</span><span id="sku-picker-selection">Đang tải danh mục…</span>{{ icon('chevron') }}</button>
+        <div class="sku-picker-popup" id="sku-picker-popup" role="dialog" aria-label="Chọn sản phẩm dự báo" hidden>
+          <div class="input-with-icon">{{ icon('search') }}<input type="search" id="sku-picker-search" class="form-control" placeholder="Tìm theo SKU hoặc tên…" aria-label="Tìm sản phẩm dự báo" role="combobox" aria-autocomplete="list" aria-controls="sku-picker-options" aria-expanded="false" autocomplete="off"></div>
+          <div id="sku-picker-count" class="picker-count" role="status"></div><div id="sku-picker-options" class="sku-picker-options" role="listbox" aria-label="Danh sách SKU đã huấn luyện"></div>
+          <div class="picker-keyboard-hint"><kbd>↑</kbd><kbd>↓</kbd> di chuyển <span><kbd>Enter</kbd> chọn · <kbd>Esc</kbd> đóng</span></div>
+        </div>
+      </div>
+      <p class="field-hint">50 Top Canonical SKUs (AX 14 · AY 30 · AZ 6) · tìm nhanh bằng mã hoặc tên.</p>
+      <label for="forecast-origin" class="form-label mt-4">Cửa sổ kiểm định bắt đầu · ngày/tháng/năm</label>
+      <select class="form-select" id="forecast-origin" data-origin="2011-12-03" aria-label="Ngày bắt đầu cửa sổ dự báo">
+        <option value="2011-12-03" selected>03/12/2011 (03–09/12/2011 · Mặc định)</option>
+      </select>
+      <p class="field-hint">Hỗ trợ đủ 28 cửa sổ Test từ 06/11/2011 đến 03/12/2011 · đối chiếu trực tiếp <code>target_raw</code>.</p>
+      <div class="config-facts"><div><span>Chân trời</span><strong>7 ngày liên tiếp</strong></div><div><span>Mô hình</span><strong>v3_direct_7d_best.json</strong></div><div><span>Đặc trưng Gold</span><strong>48 point-in-time</strong></div><div><span>Total Store Acc</span><strong>85,91% (XGB Raw 86,4%)</strong></div></div>
+      <button class="btn btn-primary w-100" id="run-forecast" type="submit" disabled>{{ icon('spark') }} Dự báo 7 ngày</button><button class="btn btn-secondary w-100 mt-2" id="run-all-forecasts" type="button" disabled>{{ icon('layers') }} Dự báo toàn bộ 50 SKU</button>
+      <p class="field-hint mt-3">Đặc trưng lấy tại ngày <code>t = origin − 1</code>; tuyệt đối không nhìn thấy dữ liệu trong <code>[t+1, t+7]</code>.</p>
+    </form>
+  </section>
+  <div class="forecast-output" id="forecast-output" aria-busy="false">
+    <div id="forecast-feedback" class="forecast-feedback" role="status" aria-live="polite"><span class="status-dot"></span><span>Chọn sản phẩm để bắt đầu phân tích.</span></div>
+    <div class="forecast-summary"><article class="panel mini-kpi"><span>Tổng dự báo 7 ngày</span><strong id="forecast-sum">—</strong><small id="forecast-actual-compare">Đơn vị · hiển thị đến 2 chữ số thập phân</small></article><article class="panel mini-kpi"><span>Trạng thái lưu trữ &amp; ROP</span><strong id="forecast-storage" class="storage-label">Chưa chạy</strong><small id="forecast-storage-note">MySQL khi kết nối sẵn sàng</small></article></div>
+    <section class="panel chart-panel"><div class="panel-heading"><div><h2>Lịch sử &amp; dự báo</h2><p id="forecast-chart-subtitle">14 ngày quan sát → 7 ngày dự báo v3_Direct_7D_Raw</p></div><button class="icon-button" id="export-forecast" aria-label="Xuất CSV dự báo" disabled>{{ icon('download') }}</button></div>
+      <div class="chart-wrap forecast-chart"><canvas id="forecast-chart" aria-label="Biểu đồ lịch sử và dự báo" role="img"></canvas><div class="chart-empty" id="forecast-empty">{{ icon('spark') }}<span class="empty-eyebrow">TỪ 48 ĐẶC TRƯNG GOLD ĐẾN KẾ HOẠCH 7 NGÀY</span><strong>Mở góc nhìn cho 7 ngày tới</strong><span>Tìm một SKU ở bên trái, sau đó chọn <b>Dự báo 7 ngày</b>. Mô hình <code>v3_direct_7d_best.json</code> sẽ suy luận trực tiếp.</span><button class="btn btn-secondary" type="button" id="forecast-empty-select">{{ icon('search') }} Chọn sản phẩm</button></div><div class="forecast-loading" id="forecast-loading" hidden><div class="skeleton-line"></div><div class="chart-skeleton"></div><strong>Đang suy luận v3_direct_7d_best.json…</strong><span>Mô hình đang xử lý 48 đặc trưng Gold của SKU đã chọn.</span></div></div>
+    </section>
+  </div>
+</div>
+<section class="panel mt-4"><div class="panel-heading"><div><h2>Chi tiết theo ngày</h2><p id="forecast-table-subtitle">Chưa có dự báo được chọn</p></div><span class="badge-soft cyan">7-DAY HORIZON</span></div><div class="table-responsive"><table class="table app-table"><thead><tr><th>NGÀY DỰ BÁO</th><th>THỨ</th><th>BƯỚC DỰ BÁO</th><th class="text-end">LƯỢNG DỰ BÁO</th><th class="text-end">LÀM TRÒN LÊN / ĐƠN VỊ</th></tr></thead><tbody id="forecast-body"><tr><td colspan="5" class="loading-cell">Kết quả sẽ hiển thị sau khi chạy dự báo.</td></tr></tbody></table></div></section>
+<div class="method-note">{{ icon('info') }}<p>Dự báo là lượng bán ghi nhận kỳ vọng từ <code>v3_direct_7d_best.json</code>. Xem <a href="/analytics">Model Analytics</a> (NB04–NB12) để kiểm tra sai số, phân rã độ lệch và kiểm chứng đặc trưng ngoại sinh.</p></div>
+{% endblock %}
