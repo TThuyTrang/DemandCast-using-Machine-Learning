@@ -1,0 +1,106 @@
+{
+  "silver_version": "v2.0_flagged",
+  "threshold_version": "train_2011_09_30_v1",
+  "locked_at_utc": "2026-12-09T01:51:50+00:00",
+  "reconciliation": {
+    "bronze_2009_2010_rows": 525461,
+    "bronze_2010_2011_rows": 541910,
+    "bronze_total_rows": 1067371,
+    "overlap_2010_12_01_to_09_removed": 22523,
+    "rows_after_overlap_removal": 1044848,
+    "exact_full_row_duplicates_removed": 11812,
+    "rows_after_dedup": 1033036,
+    "sale_raw_lines": 1003293,
+    "sale_same_invoice_sku_lines_consolidated": 11304,
+    "silver_sales_rows": 991989,
+    "silver_returns_rows": 17915,
+    "silver_adjustments_rows": 3462,
+    "silver_fees_rows": 5876,
+    "silver_invalid_rows": 2490,
+    "silver_adjustments_fees_total_rows": 11828,
+    "dim_product_skus": 4715
+  },
+  "b2b_thresholds_train_only": {
+    "threshold_version": "train_2011_09_30_v1",
+    "silver_version": "v2.0_flagged",
+    "train_cutoff": "2011-09-30",
+    "train_sales_lines_used": 829749,
+    "train_invoices_used": 33942,
+    "line_qty_p99_train": 120.0,
+    "invoice_qty_p99_train": 2222.77,
+    "extreme_qty_threshold": 1000,
+    "wash_trade_window_days": 7,
+    "store_closed_dayofweek": 5,
+    "locked_at_utc": "2026-12-09T01:51:50+00:00"
+  },
+  "sales_flags_summary": {
+    "is_guest": {
+      "rows": 225908,
+      "pct_rows": 22.7732,
+      "pct_units": 6.1595
+    },
+    "is_bulk_line": {
+      "rows": 8371,
+      "pct_rows": 0.8439,
+      "pct_units": 27.0832
+    },
+    "is_bulk_invoice": {
+      "rows": 19725,
+      "pct_rows": 1.9884,
+      "pct_units": 20.9955
+    },
+    "is_extreme_qty": {
+      "rows": 320,
+      "pct_rows": 0.0323,
+      "pct_units": 8.536
+    },
+    "is_wash_trade_pair": {
+      "rows": 13,
+      "pct_rows": 0.0013,
+      "pct_units": 1.5638
+    },
+    "is_store_closed_day": {
+      "rows": 400,
+      "pct_rows": 0.0403,
+      "pct_units": 0.0458
+    }
+  },
+  "wash_trade_pairs_count": 13,
+  "assertions_passed": {
+    "silver_sales_positive_qty_price_and_unique_key": true,
+    "invoice_single_date_and_single_customer": true,
+    "exact_row_count_reconciliation": true,
+    "dim_product_integrity_and_full_coverage": true,
+    "b2b_thresholds_locked_on_train_only": true
+  },
+  "output_artifacts_sha256": {
+    "silver_sales": {
+      "file": "data/2_silver/silver_sales.parquet",
+      "rows": 991989,
+      "cols": 23,
+      "size_bytes": 8294890,
+      "sha256": "3e4128deef9c6e9729ef571a545173cc1288836a6e48f927828f1f41b099887d"
+    },
+    "silver_returns": {
+      "file": "data/2_silver/silver_returns.parquet",
+      "rows": 17915,
+      "cols": 15,
+      "size_bytes": 337991,
+      "sha256": "8685b29ffdd1266b927b5680e3b21cf29119d29778d80a35749ccf878d786f19"
+    },
+    "silver_adjustments_fees": {
+      "file": "data/2_silver/silver_adjustments_fees.parquet",
+      "rows": 11828,
+      "cols": 14,
+      "size_bytes": 281109,
+      "sha256": "9b8e256287688b14bcc6a69cfa21f84890b924e5c14b183054103003de0b5d7f"
+    },
+    "dim_product": {
+      "file": "data/2_silver/dim_product.parquet",
+      "rows": 4715,
+      "cols": 7,
+      "size_bytes": 128822,
+      "sha256": "7905df5f9f6faadaa307e22e86e14a0b230436bc8b80394317a3099ad5bc0b35"
+    }
+  }
+}

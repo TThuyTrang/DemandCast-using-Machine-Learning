@@ -1,0 +1,107 @@
+{
+  "gold_version": "v3.0_clean",
+  "silver_version": "v2.0_flagged",
+  "silver_threshold_version": "train_2011_09_30_v1",
+  "locked_at_utc": "2026-12-09T03:44:18+00:00",
+  "reconciliation": {
+    "silver_sales_input_rows": 991989,
+    "silver_sales_input_units": 11187859,
+    "dropped_extreme_and_wash_rows": 320,
+    "dropped_extreme_and_wash_units": 955001,
+    "gold_mass_balance_units": 10232858,
+    "gold_sku_daily_rows": 2923842,
+    "gold_sku_daily_unique_skus": 4714,
+    "gold_line_daily_rows": 83292,
+    "gold_line_daily_unique_lines": 120,
+    "split_row_counts": {
+      "train": 2564952,
+      "test": 131569,
+      "val": 129638,
+      "post_test": 32998,
+      "gap_val_test": 32756,
+      "gap_train_val": 31929
+    }
+  },
+  "splits": {
+    "train_end_cutoff": "2011-09-30",
+    "train_origin_end": "2011-09-23",
+    "gap_train_val": [
+      "2011-09-24",
+      "2011-09-30"
+    ],
+    "val": [
+      "2011-10-01",
+      "2011-10-28"
+    ],
+    "gap_val_test": [
+      "2011-10-29",
+      "2011-11-04"
+    ],
+    "test": [
+      "2011-11-05",
+      "2011-12-02"
+    ],
+    "data_end": "2011-12-09"
+  },
+  "abc_xyz_summary_train": {
+    "abc_thresholds_pct": {
+      "A": "<= 80%",
+      "B": "80% - 95%",
+      "C": "> 95%"
+    },
+    "xyz_cv_thresholds": {
+      "X": "<= 0.5",
+      "Y": "0.5 - 1.0",
+      "Z": "> 1.0"
+    },
+    "abc_counts_train": {
+      "A": 988,
+      "B": 1222,
+      "C": 2361
+    },
+    "xyz_counts_train": {
+      "X": 11,
+      "Y": 39,
+      "Z": 4521
+    }
+  },
+  "p95_cap_summary_train": {
+    "global_sku_p95_fallback": 72.0,
+    "n_train_skus_capped": 4571,
+    "p95_cap_median": 24.0,
+    "p95_cap_max": 960.0,
+    "full_thresholds_config_file": "configs/gold_feature_thresholds.json"
+  },
+  "evaluation_denominators": {
+    "n_active_retail_skus": 3837,
+    "n_top50_canonical_skus": 50
+  },
+  "point_in_time_feature_count": 48,
+  "cutoff_leakage_test": {
+    "t_check": "2011-10-15",
+    "features_verified": 48,
+    "passed": true
+  },
+  "assertions_passed": {
+    "unique_primary_keys": true,
+    "mass_balance_quantity_raw": true,
+    "hierarchy_rollup_exact_match": true,
+    "cutoff_leakage_test_2011_10_15": true
+  },
+  "output_artifacts_sha256": {
+    "gold_sku_daily": {
+      "file": "data/3_gold/gold_sku_daily.parquet",
+      "rows": 2923842,
+      "cols": 82,
+      "size_bytes": 122015952,
+      "sha256": "94d4503120cf5c55654560925643a7b44655dd6c9bf62856f2290b38112d3d14"
+    },
+    "gold_line_daily": {
+      "file": "data/3_gold/gold_line_daily.parquet",
+      "rows": 83292,
+      "cols": 31,
+      "size_bytes": 3060667,
+      "sha256": "3e312f1a6931991171f22f2089b7704c9f73b5a4706b5f13440dd429c82dabd3"
+    }
+  }
+}
