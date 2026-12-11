@@ -1,0 +1,16 @@
+slice,model,n_windows,accuracy_7d_pct,wape_pct,mae,rmse,mean_bias_units,relative_bias_pct
+1. Top 50 Canonical SKUs,Seasonal_Naive_7D,1400,56.55,43.45,196.23,284.61,-47.01,-10.41
+2. Active Retail SKUs,Seasonal_Naive_7D,107436,42.37,57.63,22.7,72.0,-6.39,-16.22
+3. Bottom-Up Total Store 7D,Seasonal_Naive_7D,28,83.73,16.27,24588.85,30944.92,-24511.68,-16.22
+1. Top 50 Canonical SKUs,Ridge_Regression_7D,1400,57.82,42.18,190.5,299.26,-111.52,-24.69
+2. Active Retail SKUs,Ridge_Regression_7D,107436,44.86,55.14,21.72,75.53,-9.27,-23.52
+3. Bottom-Up Total Store 7D,Ridge_Regression_7D,28,76.48,23.52,35554.05,39997.74,-35554.05,-23.52
+1. Top 50 Canonical SKUs,Random_Forest_7D,1400,58.17,41.83,188.91,293.83,-83.25,-18.43
+2. Active Retail SKUs,Random_Forest_7D,107436,45.0,55.0,21.67,72.86,-6.95,-17.64
+3. Bottom-Up Total Store 7D,Random_Forest_7D,28,81.71,18.29,27642.48,33114.94,-26661.08,-17.64
+1. Top 50 Canonical SKUs,XGB_Tweedie_7D_Raw,1400,56.66,43.34,195.73,313.11,-85.37,-18.9
+2. Active Retail SKUs,XGB_Tweedie_7D_Raw,107436,44.74,55.26,21.77,74.9,-4.68,-11.89
+3. Bottom-Up Total Store 7D,XGB_Tweedie_7D_Raw,28,86.4,13.6,20551.34,25358.89,-17968.57,-11.89
+1. Top 50 Canonical SKUs,XGB_Tweedie_7D_Clean,1400,54.74,45.26,204.4,334.61,-124.08,-27.47
+2. Active Retail SKUs,XGB_Tweedie_7D_Clean,107436,45.21,54.79,21.58,78.13,-9.36,-23.76
+3. Bottom-Up Total Store 7D,XGB_Tweedie_7D_Clean,28,76.24,23.76,35910.21,40416.59,-35910.21,-23.76

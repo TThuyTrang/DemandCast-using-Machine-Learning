@@ -1,0 +1,13 @@
+{
+  "selected_champion": "v3_Direct_7D_Raw",
+  "best_model_file": "reports/v3_clean_benchmark/v3_production/models/v3_direct_7d_best.json",
+  "best_prediction_column": "pred_v3_raw",
+  "mean_4tier_acc_raw": 66.06,
+  "mean_4tier_acc_capped": 61.64,
+  "store_rel_bias_raw_pct": -12.25,
+  "store_rel_bias_capped_pct": -25.36,
+  "composite_score_raw": 62.99,
+  "composite_score_capped": 55.3,
+  "best_iter_raw": 161,
+  "best_iter_capped": 175
+}

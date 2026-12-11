@@ -1,0 +1,13 @@
+model,tier,n_groups,n_windows,accuracy_7d_pct,wape_pct,mae,rmse,mean_bias_units,relative_bias_pct
+v3_Direct_7D_Capped_P95,1. Top 50 Canonical SKUs,50,1400,55.27,44.73,202.01,331.29,-124.57,-27.58
+v3_Direct_7D_Capped_P95,2. Active Retail Catalog,3837,107436,45.53,54.47,21.46,78.26,-9.99,-25.36
+v3_Direct_7D_Capped_P95,3. 3-digit Product Line,114,3192,71.11,28.89,383.08,896.97,-336.22,-25.36
+v3_Direct_7D_Capped_P95,4. Bottom-Up Total Store 7D,1,28,74.64,25.36,38329.08,42672.57,-38329.08,-25.36
+v3_Direct_7D_Raw,1. Top 50 Canonical SKUs,50,1400,56.43,43.57,196.79,314.67,-83.37,-18.46
+v3_Direct_7D_Raw,2. Active Retail Catalog,3837,107436,44.78,55.22,21.76,75.18,-4.83,-12.25
+v3_Direct_7D_Raw,3. 3-digit Product Line,114,3192,77.1,22.9,303.61,693.2,-162.42,-12.25
+v3_Direct_7D_Raw,4. Bottom-Up Total Store 7D,1,28,85.91,14.09,21296.43,26701.18,-18515.65,-12.25
+v3_XGB_Pooled_Daily,1. Top 50 Canonical SKUs,50,1400,53.1,46.9,211.83,353.32,-123.63,-27.37
+v3_XGB_Pooled_Daily,2. Active Retail Catalog,3837,107436,43.41,56.59,22.29,80.07,-6.39,-16.21
+v3_XGB_Pooled_Daily,3. 3-digit Product Line,114,3192,74.61,25.39,336.64,785.01,-214.94,-16.21
+v3_XGB_Pooled_Daily,4. Bottom-Up Total Store 7D,1,28,82.54,17.46,26398.57,32432.08,-24503.65,-16.21
