@@ -1,0 +1,11 @@
+model,split,slice,n_windows,accuracy_7d_pct,wape_pct,mae,rmse,mean_bias_units,relative_bias_pct
+Seasonal_Naive_7D,Train,Active Retail SKUs,2209998,23.22,76.78,20.33,65.58,-3.57,-13.48
+Seasonal_Naive_7D,Validation,Active Retail SKUs,107436,33.48,66.52,21.34,73.05,-5.31,-16.57
+Seasonal_Naive_7D,Test,Active Retail SKUs,107436,42.37,57.63,22.7,72.0,-6.39,-16.22
+Seasonal_Naive_7D,Test,Top 50 Canonical SKUs,1400,56.55,43.45,196.23,284.61,-47.01,-10.41
+Seasonal_Naive_7D,Test,Bottom-Up Total Store 7D,28,83.73,16.27,24588.85,30944.92,-24511.68,-16.22
+Ridge_Regression_7D,Train,Active Retail SKUs,2209998,27.92,72.08,19.08,60.36,-3.76,-14.21
+Ridge_Regression_7D,Validation,Active Retail SKUs,107436,38.79,61.21,19.63,69.7,-5.99,-18.68
+Ridge_Regression_7D,Test,Active Retail SKUs,107436,44.86,55.14,21.72,75.53,-9.27,-23.52
+Ridge_Regression_7D,Test,Top 50 Canonical SKUs,1400,57.82,42.18,190.5,299.26,-111.52,-24.69
+Ridge_Regression_7D,Test,Bottom-Up Total Store 7D,28,76.48,23.52,35554.05,39997.74,-35554.05,-23.52

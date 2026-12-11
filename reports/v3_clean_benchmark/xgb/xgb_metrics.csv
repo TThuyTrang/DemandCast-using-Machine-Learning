@@ -1,0 +1,11 @@
+model,split,slice,n_windows,accuracy_7d_pct,wape_pct,mae,rmse,mean_bias_units,relative_bias_pct
+XGB_Tweedie_7D_Raw,Train,Active Retail SKUs,2209998,29.27,70.73,18.73,57.97,-0.88,-3.32
+XGB_Tweedie_7D_Raw,Validation,Active Retail SKUs,107436,35.73,64.27,20.62,68.43,-0.38,-1.19
+XGB_Tweedie_7D_Raw,Test,Active Retail SKUs,107436,44.74,55.26,21.77,74.9,-4.68,-11.89
+XGB_Tweedie_7D_Raw,Test,Top 50 Canonical SKUs,1400,56.66,43.34,195.73,313.11,-85.37,-18.9
+XGB_Tweedie_7D_Raw,Test,Bottom-Up Total Store 7D,28,86.4,13.6,20551.34,25358.89,-17968.57,-11.89
+XGB_Tweedie_7D_Clean,Train,Active Retail SKUs,2209998,32.9,67.1,17.77,58.97,-4.67,-17.62
+XGB_Tweedie_7D_Clean,Validation,Active Retail SKUs,107436,39.49,60.51,19.41,68.93,-4.79,-14.93
+XGB_Tweedie_7D_Clean,Test,Active Retail SKUs,107436,45.21,54.79,21.58,78.13,-9.36,-23.76
+XGB_Tweedie_7D_Clean,Test,Top 50 Canonical SKUs,1400,54.74,45.26,204.4,334.61,-124.08,-27.47
+XGB_Tweedie_7D_Clean,Test,Bottom-Up Total Store 7D,28,76.24,23.76,35910.21,40416.59,-35910.21,-23.76

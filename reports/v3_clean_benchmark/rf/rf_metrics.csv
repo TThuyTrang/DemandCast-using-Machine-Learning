@@ -1,0 +1,6 @@
+model,split,slice,n_windows,accuracy_7d_pct,wape_pct,mae,rmse,mean_bias_units,relative_bias_pct
+Random_Forest_7D,Train,Active Retail SKUs,2209998,34.72,65.28,17.29,56.01,-4.05,-15.3
+Random_Forest_7D,Validation,Active Retail SKUs,107436,38.46,61.54,19.74,68.12,-3.24,-10.09
+Random_Forest_7D,Test,Active Retail SKUs,107436,45.0,55.0,21.67,72.86,-6.95,-17.64
+Random_Forest_7D,Test,Top 50 Canonical SKUs,1400,58.17,41.83,188.91,293.83,-83.25,-18.43
+Random_Forest_7D,Test,Bottom-Up Total Store 7D,28,81.71,18.29,27642.48,33114.94,-26661.08,-17.64
