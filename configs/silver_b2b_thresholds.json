@@ -1,0 +1,13 @@
+{
+  "threshold_version": "train_2011_09_30_v1",
+  "silver_version": "v2.0_flagged",
+  "train_cutoff": "2011-09-30",
+  "train_sales_lines_used": 829749,
+  "train_invoices_used": 33942,
+  "line_qty_p99_train": 120.0,
+  "invoice_qty_p99_train": 2222.77,
+  "extreme_qty_threshold": 1000,
+  "wash_trade_window_days": 7,
+  "store_closed_dayofweek": 5,
+  "locked_at_utc": "2026-12-09T01:51:50+00:00"
+}
