@@ -1,0 +1,97 @@
+n_windows,cum_7d_wape_pct,cum_7d_acc_pct,cum_7d_rmse,cum_7d_bias_units,relative_bias_pct,schema_version,model_family,config,slice,n_exog_features,best_iter,delta_wape_vs_base_pp,delta_rel_bias_vs_base_pp,delta_wape_vs_all_pp,delta_rel_bias_vs_all_pp
+1400,44.69,55.31,330.35,-89.02,-19.71,v3.0_clean,v3_Direct_7D,v3_Baseline (No Exog),1. Top 50 Canonical SKUs,0,105,0.0,0.0,-0.36,-0.06
+107436,55.7,44.3,76.85,-4.51,-11.44,v3.0_clean,v3_Direct_7D,v3_Baseline (No Exog),"2. Active Retail Catalog (3,837 SKUs)",0,105,0.0,0.0,0.18,-0.1
+3192,22.46,77.54,675.24,-151.68,-11.44,v3.0_clean,v3_Direct_7D,v3_Baseline (No Exog),3. 3-digit Product Line (114 lines),0,105,0.0,0.0,0.6,-0.1
+28,13.41,86.59,25149.52,-17291.32,-11.44,v3.0_clean,v3_Direct_7D,v3_Baseline (No Exog),4. Bottom-Up Total Store (7D),0,105,0.0,0.0,1.12,-0.1
+1400,45.67,54.33,341.1,-100.86,-22.33,v3.0_clean,v3_Direct_7D,v3 + G1 (UK B2B Calendar),1. Top 50 Canonical SKUs,5,91,0.98,-2.62,0.62,-2.68
+107436,55.82,44.18,77.95,-4.8,-12.19,v3.0_clean,v3_Direct_7D,v3 + G1 (UK B2B Calendar),"2. Active Retail Catalog (3,837 SKUs)",5,91,0.12,-0.75,0.3,-0.85
+3192,22.59,77.41,676.65,-161.68,-12.19,v3.0_clean,v3_Direct_7D,v3 + G1 (UK B2B Calendar),3. 3-digit Product Line (114 lines),5,91,0.13,-0.75,0.73,-0.85
+28,13.62,86.38,24931.89,-18431.41,-12.19,v3.0_clean,v3_Direct_7D,v3 + G1 (UK B2B Calendar),4. Bottom-Up Total Store (7D),5,91,0.21,-0.75,1.33,-0.85
+1400,45.05,54.95,332.46,-87.82,-19.44,v3.0_clean,v3_Direct_7D,v3 + G1 + G2 (+ Google Trends),1. Top 50 Canonical SKUs,8,108,0.36,0.27,0.0,0.21
+107436,55.43,44.57,76.79,-4.38,-11.13,v3.0_clean,v3_Direct_7D,v3 + G1 + G2 (+ Google Trends),"2. Active Retail Catalog (3,837 SKUs)",8,108,-0.27,0.31,-0.09,0.21
+3192,21.82,78.18,653.1,-147.59,-11.13,v3.0_clean,v3_Direct_7D,v3 + G1 + G2 (+ Google Trends),3. 3-digit Product Line (114 lines),8,108,-0.64,0.31,-0.04,0.21
+28,12.17,87.83,23024.25,-16825.22,-11.13,v3.0_clean,v3_Direct_7D,v3 + G1 + G2 (+ Google Trends),4. Bottom-Up Total Store (7D),8,108,-1.24,0.31,-0.12,0.21
+1400,45.01,54.99,333.18,-91.72,-20.31,v3.0_clean,v3_Direct_7D,v3 + G1 + G2 + G3 (+ GBP FX),1. Top 50 Canonical SKUs,10,108,0.32,-0.6,-0.04,-0.66
+107436,55.63,44.37,76.9,-4.45,-11.29,v3.0_clean,v3_Direct_7D,v3 + G1 + G2 + G3 (+ GBP FX),"2. Active Retail Catalog (3,837 SKUs)",10,108,-0.07,0.15,0.11,0.05
+3192,22.52,77.48,674.42,-149.64,-11.29,v3.0_clean,v3_Direct_7D,v3 + G1 + G2 + G3 (+ GBP FX),3. 3-digit Product Line (114 lines),10,108,0.06,0.15,0.66,0.05
+28,13.11,86.89,24724.35,-17059.39,-11.29,v3.0_clean,v3_Direct_7D,v3 + G1 + G2 + G3 (+ GBP FX),4. Bottom-Up Total Store (7D),10,108,-0.3,0.15,0.82,0.05
+1400,45.05,54.95,333.28,-88.76,-19.65,v3.0_clean,v3_Direct_7D,v3 + All (G1+G2+G3+G4 Weather),1. Top 50 Canonical SKUs,12,111,0.36,0.06,0.0,0.0
+107436,55.52,44.48,77.06,-4.47,-11.34,v3.0_clean,v3_Direct_7D,v3 + All (G1+G2+G3+G4 Weather),"2. Active Retail Catalog (3,837 SKUs)",12,111,-0.18,0.1,0.0,0.0
+3192,21.86,78.14,654.34,-150.3,-11.34,v3.0_clean,v3_Direct_7D,v3 + All (G1+G2+G3+G4 Weather),3. 3-digit Product Line (114 lines),12,111,-0.6,0.1,0.0,0.0
+28,12.29,87.71,23202.38,-17134.45,-11.34,v3.0_clean,v3_Direct_7D,v3 + All (G1+G2+G3+G4 Weather),4. Bottom-Up Total Store (7D),12,111,-1.12,0.1,0.0,0.0
+1400,46.18,53.82,346.35,-101.66,-22.51,v3.0_clean,v3_Direct_7D,Drop-G1 (All - Calendar),1. Top 50 Canonical SKUs,7,95,1.49,-2.8,1.13,-2.86
+107436,56.22,43.78,78.38,-4.61,-11.7,v3.0_clean,v3_Direct_7D,Drop-G1 (All - Calendar),"2. Active Retail Catalog (3,837 SKUs)",7,95,0.52,-0.26,0.7,-0.36
+3192,23.19,76.81,697.6,-155.09,-11.7,v3.0_clean,v3_Direct_7D,Drop-G1 (All - Calendar),3. 3-digit Product Line (114 lines),7,95,0.73,-0.26,1.33,-0.36
+28,13.92,86.08,26479.75,-17680.67,-11.7,v3.0_clean,v3_Direct_7D,Drop-G1 (All - Calendar),4. Bottom-Up Total Store (7D),7,95,0.51,-0.26,1.63,-0.36
+1400,45.22,54.78,332.95,-89.28,-19.77,v3.0_clean,v3_Direct_7D,Drop-G2 (All - Google Trends),1. Top 50 Canonical SKUs,9,121,0.53,-0.06,0.17,-0.12
+107436,55.54,44.46,76.9,-4.59,-11.64,v3.0_clean,v3_Direct_7D,Drop-G2 (All - Google Trends),"2. Active Retail Catalog (3,837 SKUs)",9,121,-0.16,-0.2,0.02,-0.3
+3192,22.22,77.78,664.81,-154.39,-11.64,v3.0_clean,v3_Direct_7D,Drop-G2 (All - Google Trends),3. 3-digit Product Line (114 lines),9,121,-0.24,-0.2,0.36,-0.3
+28,13.32,86.68,24310.05,-17600.13,-11.64,v3.0_clean,v3_Direct_7D,Drop-G2 (All - Google Trends),4. Bottom-Up Total Store (7D),9,121,-0.09,-0.2,1.03,-0.3
+1400,45.48,54.52,338.18,-95.94,-21.24,v3.0_clean,v3_Direct_7D,Drop-G3 (All - GBP FX),1. Top 50 Canonical SKUs,10,99,0.79,-1.53,0.43,-1.59
+107436,55.67,44.33,77.42,-4.65,-11.81,v3.0_clean,v3_Direct_7D,Drop-G3 (All - GBP FX),"2. Active Retail Catalog (3,837 SKUs)",10,99,-0.03,-0.37,0.15,-0.47
+3192,22.54,77.46,675.37,-156.57,-11.81,v3.0_clean,v3_Direct_7D,Drop-G3 (All - GBP FX),3. 3-digit Product Line (114 lines),10,99,0.08,-0.37,0.68,-0.47
+28,13.42,86.58,24771.12,-17848.48,-11.81,v3.0_clean,v3_Direct_7D,Drop-G3 (All - GBP FX),4. Bottom-Up Total Store (7D),10,99,0.01,-0.37,1.13,-0.47
+1400,45.01,54.99,333.18,-91.72,-20.31,v3.0_clean,v3_Direct_7D,Drop-G4 (All - Weather),1. Top 50 Canonical SKUs,10,108,0.32,-0.6,-0.04,-0.66
+107436,55.63,44.37,76.9,-4.45,-11.29,v3.0_clean,v3_Direct_7D,Drop-G4 (All - Weather),"2. Active Retail Catalog (3,837 SKUs)",10,108,-0.07,0.15,0.11,0.05
+3192,22.52,77.48,674.42,-149.64,-11.29,v3.0_clean,v3_Direct_7D,Drop-G4 (All - Weather),3. 3-digit Product Line (114 lines),10,108,0.06,0.15,0.66,0.05
+28,13.11,86.89,24724.35,-17059.39,-11.29,v3.0_clean,v3_Direct_7D,Drop-G4 (All - Weather),4. Bottom-Up Total Store (7D),10,108,-0.3,0.15,0.82,0.05
+1400,46.12,53.88,345.39,-105.04,-23.26,v3.0_clean,v3_Direct_7D,v3 + G2 only (Google Trends),1. Top 50 Canonical SKUs,3,86,1.43,-3.55,1.07,-3.61
+107436,55.99,44.01,78.45,-5.01,-12.71,v3.0_clean,v3_Direct_7D,v3 + G2 only (Google Trends),"2. Active Retail Catalog (3,837 SKUs)",3,86,0.29,-1.27,0.47,-1.37
+3192,23.2,76.8,700.02,-168.47,-12.71,v3.0_clean,v3_Direct_7D,v3 + G2 only (Google Trends),3. 3-digit Product Line (114 lines),3,86,0.74,-1.27,1.34,-1.37
+28,14.19,85.81,26695.75,-19205.28,-12.71,v3.0_clean,v3_Direct_7D,v3 + G2 only (Google Trends),4. Bottom-Up Total Store (7D),3,86,0.78,-1.27,1.9,-1.37
+1400,44.63,55.37,328.31,-85.1,-18.84,v3.0_clean,v3_Direct_7D,v3 + G3 only (GBP FX),1. Top 50 Canonical SKUs,2,113,-0.06,0.87,-0.42,0.81
+107436,55.97,44.03,76.9,-4.25,-10.78,v3.0_clean,v3_Direct_7D,v3 + G3 only (GBP FX),"2. Active Retail Catalog (3,837 SKUs)",2,113,0.27,0.66,0.45,0.56
+3192,22.84,77.16,687.12,-142.91,-10.78,v3.0_clean,v3_Direct_7D,v3 + G3 only (GBP FX),3. 3-digit Product Line (114 lines),2,113,0.38,0.66,0.98,0.56
+28,13.4,86.6,25996.79,-16291.89,-10.78,v3.0_clean,v3_Direct_7D,v3 + G3 only (GBP FX),4. Bottom-Up Total Store (7D),2,113,-0.01,0.66,1.11,0.56
+1400,44.89,55.11,330.83,-89.47,-19.81,v3.0_clean,v3_Direct_7D,v3 + G4 only (UK Weather),1. Top 50 Canonical SKUs,2,101,0.2,-0.1,-0.16,-0.16
+107436,55.66,44.34,77.05,-4.63,-11.74,v3.0_clean,v3_Direct_7D,v3 + G4 only (UK Weather),"2. Active Retail Catalog (3,837 SKUs)",2,101,-0.04,-0.3,0.14,-0.4
+3192,22.61,77.39,680.17,-155.67,-11.74,v3.0_clean,v3_Direct_7D,v3 + G4 only (UK Weather),3. 3-digit Product Line (114 lines),2,101,0.15,-0.3,0.75,-0.4
+28,13.59,86.41,25683.17,-17746.52,-11.74,v3.0_clean,v3_Direct_7D,v3 + G4 only (UK Weather),4. Bottom-Up Total Store (7D),2,101,0.18,-0.3,1.3,-0.4
+1400,48.14,51.86,357.8,-103.67,-22.96,v3.0_clean,v3_XGB_Pooled_Daily,v3_Baseline (No Exog),1. Top 50 Canonical SKUs,0,75,0.0,0.0,-1.92,4.77
+107436,57.9,42.1,81.5,-5.13,-13.02,v3.0_clean,v3_XGB_Pooled_Daily,v3_Baseline (No Exog),"2. Active Retail Catalog (3,837 SKUs)",0,75,0.0,0.0,1.02,2.51
+3192,25.29,74.71,789.08,-172.67,-13.02,v3.0_clean,v3_XGB_Pooled_Daily,v3_Baseline (No Exog),3. 3-digit Product Line (114 lines),0,75,0.0,0.0,1.32,2.51
+28,16.12,83.88,31030.69,-19684.91,-13.02,v3.0_clean,v3_XGB_Pooled_Daily,v3_Baseline (No Exog),4. Bottom-Up Total Store (7D),0,75,0.0,0.0,0.22,2.51
+1400,50.53,49.47,381.73,-125.34,-27.75,v3.0_clean,v3_XGB_Pooled_Daily,v3 + G1 (UK B2B Calendar),1. Top 50 Canonical SKUs,5,56,2.39,-4.79,0.47,-0.02
+107436,57.05,42.95,83.12,-5.72,-14.52,v3.0_clean,v3_XGB_Pooled_Daily,v3 + G1 (UK B2B Calendar),"2. Active Retail Catalog (3,837 SKUs)",5,56,-0.85,-1.5,0.17,1.01
+3192,23.56,76.44,713.93,-192.47,-14.52,v3.0_clean,v3_XGB_Pooled_Daily,v3 + G1 (UK B2B Calendar),3. 3-digit Product Line (114 lines),5,56,-1.73,-1.5,-0.41,1.01
+28,14.91,85.09,26561.34,-21941.11,-14.52,v3.0_clean,v3_XGB_Pooled_Daily,v3 + G1 (UK B2B Calendar),4. Bottom-Up Total Store (7D),5,56,-1.21,-1.5,-0.99,1.01
+1400,51.08,48.92,388.46,-147.59,-32.68,v3.0_clean,v3_XGB_Pooled_Daily,v3 + G1 + G2 (+ Google Trends),1. Top 50 Canonical SKUs,8,50,2.94,-9.72,1.02,-4.95
+107436,56.37,43.63,84.22,-8.89,-22.56,v3.0_clean,v3_XGB_Pooled_Daily,v3 + G1 + G2 (+ Google Trends),"2. Active Retail Catalog (3,837 SKUs)",8,50,-1.53,-9.54,-0.51,-7.03
+3192,27.4,72.6,822.72,-299.17,-22.56,v3.0_clean,v3_XGB_Pooled_Daily,v3 + G1 + G2 (+ Google Trends),3. 3-digit Product Line (114 lines),8,50,2.11,-9.54,3.43,-7.03
+28,22.56,77.44,36784.21,-34104.9,-22.56,v3.0_clean,v3_XGB_Pooled_Daily,v3 + G1 + G2 (+ Google Trends),4. Bottom-Up Total Store (7D),8,50,6.44,-9.54,6.66,-7.03
+1400,50.99,49.01,386.78,-135.0,-29.89,v3.0_clean,v3_XGB_Pooled_Daily,v3 + G1 + G2 + G3 (+ GBP FX),1. Top 50 Canonical SKUs,10,48,2.85,-6.93,0.93,-2.16
+107436,56.86,43.14,83.7,-6.81,-17.29,v3.0_clean,v3_XGB_Pooled_Daily,v3 + G1 + G2 + G3 (+ GBP FX),"2. Active Retail Catalog (3,837 SKUs)",10,48,-1.04,-4.27,-0.02,-1.76
+3192,24.57,75.43,744.0,-229.32,-17.29,v3.0_clean,v3_XGB_Pooled_Daily,v3 + G1 + G2 + G3 (+ GBP FX),3. 3-digit Product Line (114 lines),10,48,-0.72,-4.27,0.6,-1.76
+28,17.49,82.51,29684.72,-26142.93,-17.29,v3.0_clean,v3_XGB_Pooled_Daily,v3 + G1 + G2 + G3 (+ GBP FX),4. Bottom-Up Total Store (7D),10,48,1.37,-4.27,1.59,-1.76
+1400,50.06,49.94,378.92,-125.24,-27.73,v3.0_clean,v3_XGB_Pooled_Daily,v3 + All (G1+G2+G3+G4 Weather),1. Top 50 Canonical SKUs,12,52,1.92,-4.77,0.0,0.0
+107436,56.88,43.12,83.14,-6.12,-15.53,v3.0_clean,v3_XGB_Pooled_Daily,v3 + All (G1+G2+G3+G4 Weather),"2. Active Retail Catalog (3,837 SKUs)",12,52,-1.02,-2.51,0.0,0.0
+3192,23.97,76.03,725.42,-205.91,-15.53,v3.0_clean,v3_XGB_Pooled_Daily,v3 + All (G1+G2+G3+G4 Weather),3. 3-digit Product Line (114 lines),12,52,-1.32,-2.51,0.0,0.0
+28,15.9,84.1,27726.35,-23473.7,-15.53,v3.0_clean,v3_XGB_Pooled_Daily,v3 + All (G1+G2+G3+G4 Weather),4. Bottom-Up Total Store (7D),12,52,-0.22,-2.51,0.0,0.0
+1400,50.3,49.7,380.9,-125.62,-27.81,v3.0_clean,v3_XGB_Pooled_Daily,Drop-G1 (All - Calendar),1. Top 50 Canonical SKUs,7,50,2.16,-4.85,0.24,-0.08
+107436,58.14,41.86,83.46,-4.88,-12.39,v3.0_clean,v3_XGB_Pooled_Daily,Drop-G1 (All - Calendar),"2. Active Retail Catalog (3,837 SKUs)",7,50,0.24,0.63,1.26,3.14
+3192,24.39,75.61,737.07,-164.24,-12.39,v3.0_clean,v3_XGB_Pooled_Daily,Drop-G1 (All - Calendar),3. 3-digit Product Line (114 lines),7,50,-0.9,0.63,0.42,3.14
+28,14.79,85.21,27601.95,-18723.86,-12.39,v3.0_clean,v3_XGB_Pooled_Daily,Drop-G1 (All - Calendar),4. Bottom-Up Total Store (7D),7,50,-1.33,0.63,-1.11,3.14
+1400,49.72,50.28,376.8,-130.14,-28.82,v3.0_clean,v3_XGB_Pooled_Daily,Drop-G2 (All - Google Trends),1. Top 50 Canonical SKUs,9,54,1.58,-5.86,-0.34,-1.09
+107436,56.9,43.1,83.26,-6.43,-16.32,v3.0_clean,v3_XGB_Pooled_Daily,Drop-G2 (All - Google Trends),"2. Active Retail Catalog (3,837 SKUs)",9,54,-1.0,-3.3,0.02,-0.79
+3192,24.16,75.84,732.68,-216.39,-16.32,v3.0_clean,v3_XGB_Pooled_Daily,Drop-G2 (All - Google Trends),3. 3-digit Product Line (114 lines),9,54,-1.13,-3.3,0.19,-0.79
+28,16.34,83.66,28209.95,-24668.54,-16.32,v3.0_clean,v3_XGB_Pooled_Daily,Drop-G2 (All - Google Trends),4. Bottom-Up Total Store (7D),9,54,0.22,-3.3,0.44,-0.79
+1400,50.98,49.02,386.8,-143.55,-31.79,v3.0_clean,v3_XGB_Pooled_Daily,Drop-G3 (All - GBP FX),1. Top 50 Canonical SKUs,10,50,2.84,-8.83,0.92,-4.06
+107436,57.05,42.95,84.09,-7.07,-17.95,v3.0_clean,v3_XGB_Pooled_Daily,Drop-G3 (All - GBP FX),"2. Active Retail Catalog (3,837 SKUs)",10,50,-0.85,-4.93,0.17,-2.42
+3192,25.13,74.87,753.68,-238.01,-17.95,v3.0_clean,v3_XGB_Pooled_Daily,Drop-G3 (All - GBP FX),3. 3-digit Product Line (114 lines),10,50,-0.16,-4.93,1.16,-2.42
+28,17.96,82.04,30143.73,-27133.07,-17.95,v3.0_clean,v3_XGB_Pooled_Daily,Drop-G3 (All - GBP FX),4. Bottom-Up Total Store (7D),10,50,1.84,-4.93,2.06,-2.42
+1400,50.99,49.01,386.78,-135.0,-29.89,v3.0_clean,v3_XGB_Pooled_Daily,Drop-G4 (All - Weather),1. Top 50 Canonical SKUs,10,48,2.85,-6.93,0.93,-2.16
+107436,56.86,43.14,83.7,-6.81,-17.29,v3.0_clean,v3_XGB_Pooled_Daily,Drop-G4 (All - Weather),"2. Active Retail Catalog (3,837 SKUs)",10,48,-1.04,-4.27,-0.02,-1.76
+3192,24.57,75.43,744.0,-229.32,-17.29,v3.0_clean,v3_XGB_Pooled_Daily,Drop-G4 (All - Weather),3. 3-digit Product Line (114 lines),10,48,-0.72,-4.27,0.6,-1.76
+28,17.49,82.51,29684.72,-26142.93,-17.29,v3.0_clean,v3_XGB_Pooled_Daily,Drop-G4 (All - Weather),4. Bottom-Up Total Store (7D),10,48,1.37,-4.27,1.59,-1.76
+1400,49.73,50.27,374.1,-117.87,-26.1,v3.0_clean,v3_XGB_Pooled_Daily,v3 + G2 only (Google Trends),1. Top 50 Canonical SKUs,3,61,1.59,-3.14,-0.33,1.63
+107436,58.03,41.97,82.79,-5.3,-13.45,v3.0_clean,v3_XGB_Pooled_Daily,v3 + G2 only (Google Trends),"2. Active Retail Catalog (3,837 SKUs)",3,61,0.13,-0.43,1.15,2.08
+3192,25.4,74.6,774.94,-178.29,-13.45,v3.0_clean,v3_XGB_Pooled_Daily,v3 + G2 only (Google Trends),3. 3-digit Product Line (114 lines),3,61,0.11,-0.43,1.43,2.08
+28,16.26,83.74,30563.32,-20325.45,-13.45,v3.0_clean,v3_XGB_Pooled_Daily,v3 + G2 only (Google Trends),4. Bottom-Up Total Store (7D),3,61,0.14,-0.43,0.36,2.08
+1400,49.76,50.24,374.39,-115.59,-25.59,v3.0_clean,v3_XGB_Pooled_Daily,v3 + G3 only (GBP FX),1. Top 50 Canonical SKUs,2,56,1.62,-2.63,-0.3,2.14
+107436,58.71,41.29,82.4,-3.39,-8.6,v3.0_clean,v3_XGB_Pooled_Daily,v3 + G3 only (GBP FX),"2. Active Retail Catalog (3,837 SKUs)",2,56,0.81,4.42,1.83,6.93
+3192,23.51,76.49,695.81,-114.07,-8.6,v3.0_clean,v3_XGB_Pooled_Daily,v3 + G3 only (GBP FX),3. 3-digit Product Line (114 lines),2,56,-1.78,4.42,-0.46,6.93
+28,13.02,86.98,24078.24,-13004.46,-8.6,v3.0_clean,v3_XGB_Pooled_Daily,v3 + G3 only (GBP FX),4. Bottom-Up Total Store (7D),2,56,-3.1,4.42,-2.88,6.93
+1400,47.97,52.03,354.59,-95.27,-21.09,v3.0_clean,v3_XGB_Pooled_Daily,v3 + G4 only (UK Weather),1. Top 50 Canonical SKUs,2,84,-0.17,1.87,-2.09,6.64
+107436,58.18,41.82,81.34,-4.14,-10.52,v3.0_clean,v3_XGB_Pooled_Daily,v3 + G4 only (UK Weather),"2. Active Retail Catalog (3,837 SKUs)",2,84,0.28,2.5,1.3,5.01
+3192,24.93,75.07,764.78,-139.45,-10.52,v3.0_clean,v3_XGB_Pooled_Daily,v3 + G4 only (UK Weather),3. 3-digit Product Line (114 lines),2,84,-0.36,2.5,0.96,5.01
+28,15.74,84.26,29555.87,-15896.88,-10.52,v3.0_clean,v3_XGB_Pooled_Daily,v3 + G4 only (UK Weather),4. Bottom-Up Total Store (7D),2,84,-0.38,2.5,-0.16,5.01

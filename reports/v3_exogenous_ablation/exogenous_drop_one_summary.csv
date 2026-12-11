@@ -1,0 +1,33 @@
+model_family,exog_group,slice,wape_all_pct,wape_without_group_pct,marginal_delta_wape_pp,rel_bias_all_pct,rel_bias_without_group_pct,marginal_delta_abs_bias_pp,verdict_slice
+v3_Direct_7D,G1 — UK B2B Calendar,1. Top 50 Canonical SKUs,45.05,46.18,-1.13,-19.65,-22.51,-2.86,IMPROVES
+v3_Direct_7D,G1 — UK B2B Calendar,"2. Active Retail Catalog (3,837 SKUs)",55.52,56.22,-0.7,-11.34,-11.7,-0.36,IMPROVES
+v3_Direct_7D,G1 — UK B2B Calendar,3. 3-digit Product Line (114 lines),21.86,23.19,-1.33,-11.34,-11.7,-0.36,IMPROVES
+v3_Direct_7D,G1 — UK B2B Calendar,4. Bottom-Up Total Store (7D),12.29,13.92,-1.63,-11.34,-11.7,-0.36,IMPROVES
+v3_Direct_7D,G2 — Google Trends,1. Top 50 Canonical SKUs,45.05,45.22,-0.17,-19.65,-19.77,-0.12,IMPROVES
+v3_Direct_7D,G2 — Google Trends,"2. Active Retail Catalog (3,837 SKUs)",55.52,55.54,-0.02,-11.34,-11.64,-0.3,IMPROVES
+v3_Direct_7D,G2 — Google Trends,3. 3-digit Product Line (114 lines),21.86,22.22,-0.36,-11.34,-11.64,-0.3,IMPROVES
+v3_Direct_7D,G2 — Google Trends,4. Bottom-Up Total Store (7D),12.29,13.32,-1.03,-11.34,-11.64,-0.3,IMPROVES
+v3_Direct_7D,G3 — GBP/EUR FX,1. Top 50 Canonical SKUs,45.05,45.48,-0.43,-19.65,-21.24,-1.59,IMPROVES
+v3_Direct_7D,G3 — GBP/EUR FX,"2. Active Retail Catalog (3,837 SKUs)",55.52,55.67,-0.15,-11.34,-11.81,-0.47,IMPROVES
+v3_Direct_7D,G3 — GBP/EUR FX,3. 3-digit Product Line (114 lines),21.86,22.54,-0.68,-11.34,-11.81,-0.47,IMPROVES
+v3_Direct_7D,G3 — GBP/EUR FX,4. Bottom-Up Total Store (7D),12.29,13.42,-1.13,-11.34,-11.81,-0.47,IMPROVES
+v3_Direct_7D,G4 — UK Weather,1. Top 50 Canonical SKUs,45.05,45.01,0.04,-19.65,-20.31,-0.66,DEGRADES
+v3_Direct_7D,G4 — UK Weather,"2. Active Retail Catalog (3,837 SKUs)",55.52,55.63,-0.11,-11.34,-11.29,0.05,IMPROVES
+v3_Direct_7D,G4 — UK Weather,3. 3-digit Product Line (114 lines),21.86,22.52,-0.66,-11.34,-11.29,0.05,IMPROVES
+v3_Direct_7D,G4 — UK Weather,4. Bottom-Up Total Store (7D),12.29,13.11,-0.82,-11.34,-11.29,0.05,IMPROVES
+v3_XGB_Pooled_Daily,G1 — UK B2B Calendar,1. Top 50 Canonical SKUs,50.06,50.3,-0.24,-27.73,-27.81,-0.08,IMPROVES
+v3_XGB_Pooled_Daily,G1 — UK B2B Calendar,"2. Active Retail Catalog (3,837 SKUs)",56.88,58.14,-1.26,-15.53,-12.39,3.14,IMPROVES
+v3_XGB_Pooled_Daily,G1 — UK B2B Calendar,3. 3-digit Product Line (114 lines),23.97,24.39,-0.42,-15.53,-12.39,3.14,IMPROVES
+v3_XGB_Pooled_Daily,G1 — UK B2B Calendar,4. Bottom-Up Total Store (7D),15.9,14.79,1.11,-15.53,-12.39,3.14,DEGRADES
+v3_XGB_Pooled_Daily,G2 — Google Trends,1. Top 50 Canonical SKUs,50.06,49.72,0.34,-27.73,-28.82,-1.09,DEGRADES
+v3_XGB_Pooled_Daily,G2 — Google Trends,"2. Active Retail Catalog (3,837 SKUs)",56.88,56.9,-0.02,-15.53,-16.32,-0.79,IMPROVES
+v3_XGB_Pooled_Daily,G2 — Google Trends,3. 3-digit Product Line (114 lines),23.97,24.16,-0.19,-15.53,-16.32,-0.79,IMPROVES
+v3_XGB_Pooled_Daily,G2 — Google Trends,4. Bottom-Up Total Store (7D),15.9,16.34,-0.44,-15.53,-16.32,-0.79,IMPROVES
+v3_XGB_Pooled_Daily,G3 — GBP/EUR FX,1. Top 50 Canonical SKUs,50.06,50.98,-0.92,-27.73,-31.79,-4.06,IMPROVES
+v3_XGB_Pooled_Daily,G3 — GBP/EUR FX,"2. Active Retail Catalog (3,837 SKUs)",56.88,57.05,-0.17,-15.53,-17.95,-2.42,IMPROVES
+v3_XGB_Pooled_Daily,G3 — GBP/EUR FX,3. 3-digit Product Line (114 lines),23.97,25.13,-1.16,-15.53,-17.95,-2.42,IMPROVES
+v3_XGB_Pooled_Daily,G3 — GBP/EUR FX,4. Bottom-Up Total Store (7D),15.9,17.96,-2.06,-15.53,-17.95,-2.42,IMPROVES
+v3_XGB_Pooled_Daily,G4 — UK Weather,1. Top 50 Canonical SKUs,50.06,50.99,-0.93,-27.73,-29.89,-2.16,IMPROVES
+v3_XGB_Pooled_Daily,G4 — UK Weather,"2. Active Retail Catalog (3,837 SKUs)",56.88,56.86,0.02,-15.53,-17.29,-1.76,DEGRADES
+v3_XGB_Pooled_Daily,G4 — UK Weather,3. 3-digit Product Line (114 lines),23.97,24.57,-0.6,-15.53,-17.29,-1.76,IMPROVES
+v3_XGB_Pooled_Daily,G4 — UK Weather,4. Bottom-Up Total Store (7D),15.9,17.49,-1.59,-15.53,-17.29,-1.76,IMPROVES
