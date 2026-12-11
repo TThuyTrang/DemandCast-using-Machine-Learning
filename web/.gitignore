@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.env*
+!.env.example
+*.log
+instance/
+*.py[cod]
+.ipynb_checkpoints/
+*.tmp
+verification/backups/

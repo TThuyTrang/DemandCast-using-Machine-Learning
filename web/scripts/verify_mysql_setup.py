@@ -44,6 +44,7 @@ def main():
     parser.add_argument("--initialize", action="store_true")
     parser.add_argument("--align-empty-schema", action="store_true")
     parser.add_argument("--upgrade-forecast-precision", action="store_true")
+    parser.add_argument("--output", type=Path, help="Optional JSON report path.")
     args = parser.parse_args()
     report = {"database": "retailiq", "connection": "FAIL"}
     try:
@@ -87,8 +88,9 @@ def main():
         report["status"] = "FAIL"
         report["error"] = safe_error(exc)
     print(json.dumps(report, ensure_ascii=False, indent=2))
-    if args.initialize and report["status"] == "PASS":
-        (ROOT / "verification/mysql-setup.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    if args.output and report["status"] == "PASS":
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     return 0 if report["status"] == "PASS" else 1
 
 

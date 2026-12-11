@@ -8,7 +8,7 @@ import pytest
 
 from conftest import csrf_headers
 from forecast_service import FEATURE_COLS, load_v3_model_bundle, predict_v3_live_7d
-from retailiq import GOLD_DIR, PROJECT_ROOT, REPORTS_DIR, ROOT, create_app
+from retailiq import CONFIGS_DIR, GOLD_DIR, PROJECT_ROOT, REPORTS_DIR, WEB_ROOT, create_app
 from retailiq.adapter_v3 import REPORT_FIGURES, load_test_predictions_top50
 from retailiq.services import bundle, demo_origin, source_data
 
@@ -231,6 +231,13 @@ def test_cli_refuses_unconfigured_database(app):
 
 
 def test_root_gold_artifacts_sha256_intact():
+    # Ensure no duplicated legacy directories remain under web/
+    for legacy_dir in ("data", "models", "reports", "verification"):
+        assert not (WEB_ROOT / legacy_dir).exists(), f"Legacy directory still exists: web/{legacy_dir}"
+    assert GOLD_DIR == PROJECT_ROOT / "data" / "3_gold"
+    assert CONFIGS_DIR == PROJECT_ROOT / "configs"
+    assert REPORTS_DIR == PROJECT_ROOT / "reports"
+
     gold_meta = json.loads((GOLD_DIR / "gold_metadata.json").read_text(encoding="utf-8"))
     for key, info in gold_meta["output_artifacts_sha256"].items():
         artifact_path = PROJECT_ROOT / info["file"]

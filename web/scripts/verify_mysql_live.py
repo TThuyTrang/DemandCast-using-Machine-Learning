@@ -20,6 +20,7 @@ from scripts.verify_mysql_setup import snapshot, safe_error
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--expected-balance',type=int,required=True)
+    parser.add_argument('--output',type=Path,help='Optional JSON report path.')
     args=parser.parse_args()
     report={'workflow_sku':'21212','test_data_label':'Dữ liệu mô phỏng','checks':{}}
     def check(name,condition):
@@ -77,7 +78,9 @@ def main():
     except Exception as exc:
         report['status']='FAIL'
         report['error']=safe_error(exc)
-    (ROOT/'verification/mysql-live.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
+    if args.output:
+        args.output.parent.mkdir(parents=True,exist_ok=True)
+        args.output.write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
     print(json.dumps(report,ensure_ascii=False,indent=2))
     return 0 if report['status']=='PASS' else 1
 

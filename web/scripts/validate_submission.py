@@ -1,4 +1,5 @@
 """Read-only source/import/model/resource audit; does not execute notebooks."""
+import argparse
 import ast
 import html
 import importlib
@@ -26,6 +27,9 @@ PACKAGES = {
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, help="Optional JSON report path.")
+    args = parser.parse_args()
     report = {'python': platform.python_version(), 'platform': platform.system(),
               'files': {}, 'external_modules': {}, 'packages': {}, 'checks': {}}
     sources = [(p, p.read_text(encoding='utf-8-sig')) for folder in ['retailiq', 'scripts', 'tests']
@@ -88,8 +92,9 @@ def main():
     report['static_assets_checked'] = sorted(a.split('?')[0] for a in assets)
     report['checks']['product_catalog_50'] = client.get('/api/products?per_page=50').json['data']['total'] == 50
     report['status'] = 'PASS'
-    (ROOT / 'verification/dependency-audit.json').write_text(
-        json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
+    if args.output:
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
     print(json.dumps({'status': report['status'], 'python': report['python'],
                       'parsed_sources_and_cells': len(sources), 'imported_external_modules': len(externals),
                       'static_assets': len(assets), 'checks': report['checks']}, indent=2))
