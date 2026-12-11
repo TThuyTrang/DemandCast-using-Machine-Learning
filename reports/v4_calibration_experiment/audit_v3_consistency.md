@@ -1,68 +1,85 @@
-# Báo cáo Kiểm toán Đồng nhất Benchmark v3 & Kết quả v4 Post-Hoc Calibration
+# Báo cáo Kiểm toán Đồng nhất Benchmark `v3.0_clean` & Kết quả v4 Post-Hoc Calibration
 
-## 1. Kiểm toán 3 Điểm Bất Nhất của v3
+## 1. Kiểm toán 3 Điểm Chuẩn Hóa (`v3.0_clean`)
 
-### Điểm 1: Xác minh Mẫu số & Số điểm Đánh giá (`187,964` vs `193,648`)
-- Phép nhân chính xác của **959 Active Retail SKUs × 28 origins × 7 horizons = `187,964` điểm** (chênh `252` điểm so với con số `188,216` ước tính trong đề bài; `188,216` không chia hết cho `28 × 7 = 196`).
-- **Full Catalog (`988` SKUs):** `988 × 28 × 7 = 193,648` điểm (nhiều hơn Active Catalog đúng `29 SKUs × 196 = 5,684` điểm).
-- **Top 50 Active Retail SKUs:** `50 × 28 × 7 = 9,800` điểm (`1,400` cửa sổ 7 ngày).
-- Cả `reports/model_comparison_7d_v3/predictions/v3_pooled_test_predictions.parquet` (sau lọc Active) và `reports/ablation_global_v4_pilot/ablation_test_predictions.parquet` đều khớp tuyệt đối `187,964` dòng và giá trị `y_retail`.
+### Điểm 1: Xác minh Mẫu số & Số điểm Đánh giá
+- **Full Catalog (`gold_sku_daily.parquet`, `split == "test"`):** `4,714` SKUs (`131,569` cửa sổ 7D).
+- **Active Retail Catalog (`is_active_retail_sku == True`):** `3,837` SKUs × `28` origins = **`107,436`** cửa sổ 7D (**`752,052`** điểm ngày $H_1 \dots H_7$).
+- **Class A Active Retail (`abc_class == "A"`):** `984` SKUs (`27,552` cửa sổ 7D).
+- **Top 50 Canonical SKUs (`is_top50_canonical == True`):** `50` SKUs (`1,400` cửa sổ 7D).
+- **3-digit Product Lines (`product_line`):** `114` dòng hàng (`3,192` cửa sổ 7D).
+- **Đối chiếu `reports/v3_clean_benchmark/v3_production/v3_production_test_predictions.parquet`:** Khớp 100% (`max diff sum(target_raw_h1..h7) vs target_raw = 0.000000`).
+- **Đối chiếu chéo NB09 (`ablation_test_predictions.parquet`):** KHỚP 100% (107,436 cửa sổ 7D & giá trị target_raw).
 
-### Điểm 2: Đối chiếu Protocol `v3_Direct_7D_Benchmark` vs. `v3_XGB_Tweedie_Retail`
-- **28 `forecast_origin` (`2011-11-05` $ightarrow$ `2011-12-02`) & target `y_retail_7d` (`26,852` cửa sổ Active):** **TRÙNG KHỚP 100%** (sai khác $< 10^-4$).
-- **Danh sách Top 50 SKUs:** Trùng **`48/50` SKUs** giữa bảng xếp hạng chuẩn `v3_sku_active_catalog_profile.csv` (`2009-12-01..2011-09-30` ngày mở cửa) và thứ hạng nội bộ của `Model C Direct 7D` (`2009-12-29..2011-09-23` tổng `y_7d`). Sai khác nhỏ: `['21094', '21181']` vs `['22417', '22423']`. Bảng chuẩn hóa bên dưới đã quy về **duy nhất 1 tập Top 50 Canonical** và tính bổ sung đầy đủ `7D RMSE`, `7D Bias`, `7D Relative Bias %` cho `v3_Direct_7D`.
-
-### Điểm 3: Giải phẫu Quy mô & Đơn vị của `7D Bias = -156.61`
+### Điểm 2 & 3: Giải phẫu 3 Dạng Bias (`Mean 7D Bias` / `Total Sum Bias` / `Relative Bias %`)
 | slice | model | n_windows | mean_7d_actual | mean_7d_pred | cum_7d_wape_pct | cum_7d_acc_pct | cum_7d_rmse | mean_7d_bias_units | total_sum_bias_units | relative_bias_pct |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Top 50 Canonical (Profile) | v3_XGB_Tweedie_Retail (Pooled) | 1400 | 737.21 | 580.6 | 35.97 | 64.03 | 404.36 | -156.61 | -219259.6 | -21.24 |
-| Top 50 Canonical (Profile) | v3_Direct_7D (Model C) | 1400 | 737.21 | 618.96 | 34.52 | 65.48 | 391.7 | -118.25 | -165545.8 | -16.04 |
-| Class A Active (406 SKUs) | v3_XGB_Tweedie_Retail (Pooled) | 11368 | 269.57 | 225.59 | 36.4 | 63.6 | 180.46 | -43.99 | -500026.3 | -16.32 |
-| Class A Active (406 SKUs) | v3_Direct_7D (Model C) | 11368 | 269.57 | 241.44 | 35.52 | 64.48 | 174.6 | -28.14 | -319839.7 | -10.44 |
-| Active Catalog (959 SKUs) | v3_XGB_Tweedie_Retail (Pooled) | 26852 | 141.92 | 118.73 | 38.92 | 61.08 | 121.27 | -23.19 | -622600.5 | -16.34 |
-| Active Catalog (959 SKUs) | v3_Direct_7D (Model C) | 26852 | 141.92 | 128.37 | 38.38 | 61.62 | 117.73 | -13.55 | -363760.4 | -9.55 |
-| Top 50 Direct-7D Rank (NB14) | v3_Direct_7D (Model C) | 1400 | 737.21 | 620.1 | 34.19 | 65.81 | 390.49 | -117.11 | -163949.4 | -15.89 |
-
-- `7D Bias = -156.61` có đơn vị là **units / tuần / SKU** (`Mean 7D Bias per (SKU, Origin)`).
-- Vì sản lượng thực tế trung bình của một mã Top 50 là **`737.21` units/tuần**, mức lệch `-156.61` tương đương **`Relative Bias = -21.24%`** (`Total Bias = -219,259.6` units trên toàn tập Test).
-- Trên toàn bộ `959` Active Retail SKUs, `Relative Bias = -16.34%` (trong khi `v3_Direct_7D` lệch `-9.55%` toàn kho và `-16.04%` trên Top 50 Canonical).
+| Top 50 Canonical (50 SKUs) | v3_Direct_7D_Raw | 1400 | 451.63 | 368.27 | 43.57 | 56.43 | 314.67 | -83.37 | -116714.3 | -18.46 |
+| Top 50 Canonical (50 SKUs) | v3_Direct_7D_Capped_P95 | 1400 | 451.63 | 327.06 | 44.73 | 55.27 | 331.29 | -124.57 | -174402.8 | -27.58 |
+| Top 50 Canonical (50 SKUs) | v3_XGB_Pooled_Daily | 1400 | 451.63 | 328.01 | 46.9 | 53.1 | 353.32 | -123.63 | -173078.3 | -27.37 |
+| Class A Active (984 SKUs) | v3_Direct_7D_Raw | 27552 | 101.16 | 85.7 | 49.61 | 50.39 | 132.34 | -15.47 | -426196.0 | -15.29 |
+| Class A Active (984 SKUs) | v3_Direct_7D_Capped_P95 | 27552 | 101.16 | 73.54 | 49.65 | 50.35 | 137.94 | -27.63 | -761231.0 | -27.31 |
+| Class A Active (984 SKUs) | v3_XGB_Pooled_Daily | 27552 | 101.16 | 79.96 | 51.07 | 48.93 | 142.15 | -21.2 | -584230.9 | -20.96 |
+| Active Catalog (3,837 SKUs) | v3_Direct_7D_Raw | 107436 | 39.4 | 34.57 | 55.22 | 44.78 | 75.18 | -4.83 | -518438.2 | -12.25 |
+| Active Catalog (3,837 SKUs) | v3_Direct_7D_Capped_P95 | 107436 | 39.4 | 29.41 | 54.47 | 45.53 | 78.26 | -9.99 | -1073214.3 | -25.36 |
+| Active Catalog (3,837 SKUs) | v3_XGB_Pooled_Daily | 107436 | 39.4 | 33.01 | 56.59 | 43.41 | 80.07 | -6.39 | -686102.3 | -16.21 |
+| 3-digit Product Line (114 lines) | v3_Direct_7D_Raw | 3192 | 1325.98 | 1163.56 | 22.9 | 77.1 | 693.2 | -162.42 | -518438.2 | -12.25 |
+| 3-digit Product Line (114 lines) | v3_Direct_7D_Capped_P95 | 3192 | 1325.98 | 989.76 | 28.89 | 71.11 | 896.97 | -336.22 | -1073214.3 | -25.36 |
+| 3-digit Product Line (114 lines) | v3_XGB_Pooled_Daily | 3192 | 1325.98 | 1111.03 | 25.39 | 74.61 | 785.01 | -214.94 | -686102.3 | -16.21 |
+| Bottom-Up Total Store (7D) | v3_Direct_7D_Raw | 28 | 151161.57 | 132645.92 | 14.09 | 85.91 | 26701.18 | -18515.65 | -518438.2 | -12.25 |
+| Bottom-Up Total Store (7D) | v3_Direct_7D_Capped_P95 | 28 | 151161.57 | 112832.49 | 25.36 | 74.64 | 42672.57 | -38329.08 | -1073214.3 | -25.36 |
+| Bottom-Up Total Store (7D) | v3_XGB_Pooled_Daily | 28 | 151161.57 | 126657.92 | 17.46 | 82.54 | 32432.08 | -24503.65 | -686102.3 | -16.21 |
 
 ## 2. Kết quả Thực nghiệm v4 Post-Hoc Calibration (Blind Test 28 Ngày)
 | slice | model_name | daily_wape_pct | cum_7d_wape_pct | cum_7d_acc_pct | cum_7d_rmse | cum_7d_bias_units | cum_7d_rel_bias_pct |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1. Top 50 Active Retail SKUs | v3_Direct_7D (Audited) | None | 34.52 | 65.48 | 391.7 | -118.25 | -16.04 |
-| 1. Top 50 Active Retail SKUs | v3_XGB_Tweedie_Retail (Baseline) | 61.58 | 35.97 | 64.03 | 404.36 | -156.61 | -21.24 |
-| 1. Top 50 Active Retail SKUs | v4_XGB_Calib_Affine | 61.53 | 36.01 | 63.99 | 403.38 | -155.28 | -21.06 |
-| 1. Top 50 Active Retail SKUs | v4_XGB_Calib_ABC_H | 62.34 | 38.35 | 61.65 | 430.33 | -207.76 | -28.18 |
-| 1. Top 50 Active Retail SKUs | v4_LGBM_Calib_Affine | 64.05 | 39.0 | 61.0 | 434.32 | -214.52 | -29.1 |
-| 1. Top 50 Active Retail SKUs | v3_LGBM_Tweedie_Retail (Baseline) | 64.32 | 39.29 | 60.71 | 438.28 | -217.46 | -29.5 |
-| 1. Top 50 Active Retail SKUs | v4_XGB_Calib_H1_H7 | 62.86 | 39.86 | 60.14 | 444.52 | -231.66 | -31.42 |
-| 1. Top 50 Active Retail SKUs | v4_LGBM_Calib_ABC_H | 65.52 | 42.41 | 57.59 | 465.95 | -258.05 | -35.0 |
-| 1. Top 50 Active Retail SKUs | v4_LGBM_Calib_H1_H7 | 66.58 | 45.0 | 55.0 | 488.08 | -288.01 | -39.07 |
-| 2. Class A Active Retail (406 SKUs) | v3_Direct_7D (Audited) | None | 35.52 | 64.48 | 174.6 | -28.14 | -10.44 |
-| 2. Class A Active Retail (406 SKUs) | v3_XGB_Tweedie_Retail (Baseline) | 64.98 | 36.4 | 63.6 | 180.46 | -43.99 | -16.32 |
-| 2. Class A Active Retail (406 SKUs) | v4_XGB_Calib_Affine | 64.62 | 37.11 | 62.89 | 181.65 | -51.93 | -19.26 |
-| 2. Class A Active Retail (406 SKUs) | v4_XGB_Calib_ABC_H | 65.19 | 38.08 | 61.92 | 190.7 | -62.59 | -23.22 |
-| 2. Class A Active Retail (406 SKUs) | v3_LGBM_Tweedie_Retail (Baseline) | 66.49 | 38.51 | 61.49 | 193.66 | -63.31 | -23.49 |
-| 2. Class A Active Retail (406 SKUs) | v4_LGBM_Calib_Affine | 66.06 | 39.38 | 60.62 | 194.09 | -71.54 | -26.54 |
-| 2. Class A Active Retail (406 SKUs) | v4_XGB_Calib_H1_H7 | 65.51 | 39.48 | 60.52 | 197.22 | -73.15 | -27.13 |
-| 2. Class A Active Retail (406 SKUs) | v4_LGBM_Calib_ABC_H | 67.23 | 41.43 | 58.57 | 206.8 | -81.9 | -30.38 |
-| 2. Class A Active Retail (406 SKUs) | v4_LGBM_Calib_H1_H7 | 67.86 | 43.33 | 56.67 | 215.62 | -91.31 | -33.87 |
-| 3. Active Retail Catalog (959 SKUs) | v3_Direct_7D (Audited) | None | 38.38 | 61.62 | 117.73 | -13.55 | -9.55 |
-| 3. Active Retail Catalog (959 SKUs) | v3_XGB_Tweedie_Retail (Baseline) | 69.93 | 38.92 | 61.08 | 121.27 | -23.19 | -16.34 |
-| 3. Active Retail Catalog (959 SKUs) | v4_XGB_Calib_ABC_H | 69.8 | 40.77 | 59.23 | 128.05 | -34.55 | -24.34 |
-| 3. Active Retail Catalog (959 SKUs) | v3_LGBM_Tweedie_Retail (Baseline) | 71.23 | 40.78 | 59.22 | 129.69 | -32.21 | -22.7 |
-| 3. Active Retail Catalog (959 SKUs) | v4_XGB_Calib_Affine | 68.76 | 40.87 | 59.13 | 122.85 | -33.24 | -23.43 |
-| 3. Active Retail Catalog (959 SKUs) | v4_XGB_Calib_H1_H7 | 70.09 | 41.79 | 58.21 | 132.11 | -38.53 | -27.15 |
-| 3. Active Retail Catalog (959 SKUs) | v4_LGBM_Calib_Affine | 69.98 | 43.19 | 56.81 | 130.93 | -43.09 | -30.36 |
-| 3. Active Retail Catalog (959 SKUs) | v4_LGBM_Calib_ABC_H | 71.59 | 43.74 | 56.26 | 138.41 | -43.44 | -30.61 |
-| 3. Active Retail Catalog (959 SKUs) | v4_LGBM_Calib_H1_H7 | 72.11 | 45.19 | 54.81 | 143.95 | -47.1 | -33.19 |
-| 4. Bottom-Up Total Store (7D) | v3_Direct_7D (Audited) | None | 13.62 | 86.38 | 26328.02 | -12991.44 | -9.55 |
-| 4. Bottom-Up Total Store (7D) | v3_XGB_Tweedie_Retail (Baseline) | None | 16.84 | 83.16 | 32100.66 | -22235.73 | -16.34 |
-| 4. Bottom-Up Total Store (7D) | v3_LGBM_Tweedie_Retail (Baseline) | None | 22.7 | 77.3 | 36684.21 | -30892.36 | -22.7 |
-| 4. Bottom-Up Total Store (7D) | v4_XGB_Calib_Affine | None | 23.43 | 76.57 | 39626.86 | -31881.88 | -23.43 |
-| 4. Bottom-Up Total Store (7D) | v4_XGB_Calib_ABC_H | None | 24.34 | 75.66 | 39476.5 | -33129.65 | -24.34 |
-| 4. Bottom-Up Total Store (7D) | v4_XGB_Calib_H1_H7 | None | 27.15 | 72.85 | 42442.12 | -36954.46 | -27.15 |
-| 4. Bottom-Up Total Store (7D) | v4_LGBM_Calib_Affine | None | 30.36 | 69.64 | 45996.97 | -41321.52 | -30.36 |
-| 4. Bottom-Up Total Store (7D) | v4_LGBM_Calib_ABC_H | None | 30.61 | 69.39 | 45590.88 | -41658.18 | -30.61 |
-| 4. Bottom-Up Total Store (7D) | v4_LGBM_Calib_H1_H7 | None | 33.19 | 66.81 | 48684.42 | -45172.27 | -33.19 |
+| 1. Top 50 Canonical SKUs | v4_DirectCap_Calib_ABC | None | 43.03 | 56.97 | 307.0 | -77.15 | -17.08 |
+| 1. Top 50 Canonical SKUs | v4_DirectRaw_Calib_ABC | None | 43.32 | 56.68 | 307.08 | -64.95 | -14.38 |
+| 1. Top 50 Canonical SKUs | v3_Direct_7D_Raw (Champion) | None | 43.57 | 56.43 | 314.67 | -83.37 | -18.46 |
+| 1. Top 50 Canonical SKUs | v4_DirectRaw_Calib_Affine | None | 43.67 | 56.33 | 316.62 | -89.29 | -19.77 |
+| 1. Top 50 Canonical SKUs | v4_DirectRaw_Calib_Global | None | 44.28 | 55.72 | 326.47 | -107.3 | -23.76 |
+| 1. Top 50 Canonical SKUs | v3_Direct_7D_Capped_P95 (Base) | None | 44.73 | 55.27 | 331.29 | -124.57 | -27.58 |
+| 1. Top 50 Canonical SKUs | v3_XGB_Pooled_Daily (Baseline) | 71.19 | 46.9 | 53.1 | 353.32 | -123.63 | -27.37 |
+| 1. Top 50 Canonical SKUs | v4_Pooled_Calib_ABC_H | 70.78 | 50.47 | 49.53 | 383.15 | -172.13 | -38.11 |
+| 1. Top 50 Canonical SKUs | v4_Pooled_Calib_H1_H7 | 70.78 | 50.54 | 49.46 | 383.63 | -172.83 | -38.27 |
+| 1. Top 50 Canonical SKUs | v4_Pooled_Calib_Affine | 70.73 | 51.02 | 48.98 | 386.37 | -178.71 | -39.57 |
+| 2. Class A Active Retail (984 SKUs) | v4_DirectCap_Calib_ABC | None | 49.03 | 50.97 | 133.64 | -22.66 | -22.4 |
+| 2. Class A Active Retail (984 SKUs) | v4_DirectRaw_Calib_Affine | None | 49.12 | 50.88 | 133.12 | -19.65 | -19.42 |
+| 2. Class A Active Retail (984 SKUs) | v4_DirectRaw_Calib_ABC | None | 49.35 | 50.65 | 134.26 | -20.9 | -20.66 |
+| 2. Class A Active Retail (984 SKUs) | v4_DirectRaw_Calib_Global | None | 49.54 | 50.46 | 135.59 | -21.04 | -20.8 |
+| 2. Class A Active Retail (984 SKUs) | v3_Direct_7D_Raw (Champion) | None | 49.61 | 50.39 | 132.34 | -15.47 | -15.29 |
+| 2. Class A Active Retail (984 SKUs) | v3_Direct_7D_Capped_P95 (Base) | None | 49.65 | 50.35 | 137.94 | -27.63 | -27.31 |
+| 2. Class A Active Retail (984 SKUs) | v3_XGB_Pooled_Daily (Baseline) | 80.07 | 51.07 | 48.93 | 142.15 | -21.2 | -20.96 |
+| 2. Class A Active Retail (984 SKUs) | v4_Pooled_Calib_ABC_H | 78.04 | 52.51 | 47.49 | 150.7 | -33.16 | -32.78 |
+| 2. Class A Active Retail (984 SKUs) | v4_Pooled_Calib_H1_H7 | 78.04 | 52.53 | 47.47 | 150.76 | -33.2 | -32.82 |
+| 2. Class A Active Retail (984 SKUs) | v4_Pooled_Calib_Affine | 76.86 | 53.16 | 46.84 | 152.18 | -38.33 | -37.89 |
+| 3. Active Retail Catalog (3,837 SKUs) | v4_DirectRaw_Calib_Affine | None | 53.83 | 46.17 | 75.65 | -7.66 | -19.45 |
+| 3. Active Retail Catalog (3,837 SKUs) | v4_DirectCap_Calib_ABC | None | 54.19 | 45.81 | 75.94 | -7.82 | -19.84 |
+| 3. Active Retail Catalog (3,837 SKUs) | v3_Direct_7D_Capped_P95 (Base) | None | 54.47 | 45.53 | 78.26 | -9.99 | -25.36 |
+| 3. Active Retail Catalog (3,837 SKUs) | v4_DirectRaw_Calib_ABC | None | 54.68 | 45.32 | 76.37 | -7.22 | -18.34 |
+| 3. Active Retail Catalog (3,837 SKUs) | v4_DirectRaw_Calib_Global | None | 54.85 | 45.15 | 76.9 | -7.07 | -17.95 |
+| 3. Active Retail Catalog (3,837 SKUs) | v3_Direct_7D_Raw (Champion) | None | 55.22 | 44.78 | 75.18 | -4.83 | -12.25 |
+| 3. Active Retail Catalog (3,837 SKUs) | v3_XGB_Pooled_Daily (Baseline) | 89.86 | 56.59 | 43.41 | 80.07 | -6.39 | -16.21 |
+| 3. Active Retail Catalog (3,837 SKUs) | v4_Pooled_Calib_Affine | 83.28 | 56.89 | 43.11 | 85.59 | -14.83 | -37.64 |
+| 3. Active Retail Catalog (3,837 SKUs) | v4_Pooled_Calib_ABC_H | 86.79 | 57.03 | 42.97 | 84.65 | -11.33 | -28.76 |
+| 3. Active Retail Catalog (3,837 SKUs) | v4_Pooled_Calib_H1_H7 | 86.79 | 57.04 | 42.96 | 84.68 | -11.34 | -28.78 |
+| 4a. 3-digit Product Line (114 lines) | v3_Direct_7D_Raw (Champion) | None | 22.9 | 77.1 | 693.2 | -162.42 | -12.25 |
+| 4a. 3-digit Product Line (114 lines) | v4_DirectRaw_Calib_Global | None | 24.84 | 75.16 | 768.72 | -238.05 | -17.95 |
+| 4a. 3-digit Product Line (114 lines) | v4_DirectRaw_Calib_ABC | None | 25.1 | 74.9 | 781.84 | -243.18 | -18.34 |
+| 4a. 3-digit Product Line (114 lines) | v3_XGB_Pooled_Daily (Baseline) | None | 25.39 | 74.61 | 785.01 | -214.94 | -16.21 |
+| 4a. 3-digit Product Line (114 lines) | v4_DirectRaw_Calib_Affine | None | 25.4 | 74.6 | 775.31 | -257.94 | -19.45 |
+| 4a. 3-digit Product Line (114 lines) | v4_DirectCap_Calib_ABC | None | 25.86 | 74.14 | 806.25 | -263.14 | -19.84 |
+| 4a. 3-digit Product Line (114 lines) | v3_Direct_7D_Capped_P95 (Base) | None | 28.89 | 71.11 | 896.97 | -336.22 | -25.36 |
+| 4a. 3-digit Product Line (114 lines) | v4_Pooled_Calib_ABC_H | None | 31.99 | 68.01 | 991.67 | -381.29 | -28.76 |
+| 4a. 3-digit Product Line (114 lines) | v4_Pooled_Calib_H1_H7 | None | 32.01 | 67.99 | 992.03 | -381.6 | -28.78 |
+| 4a. 3-digit Product Line (114 lines) | v4_Pooled_Calib_Affine | None | 38.66 | 61.34 | 1142.72 | -499.06 | -37.64 |
+| 4b. Bottom-Up Total Store (7D) | v3_Direct_7D_Raw (Champion) | None | 14.09 | 85.91 | 26701.18 | -18515.65 | -12.25 |
+| 4b. Bottom-Up Total Store (7D) | v3_XGB_Pooled_Daily (Baseline) | None | 17.46 | 82.54 | 32432.08 | -24503.65 | -16.21 |
+| 4b. Bottom-Up Total Store (7D) | v4_DirectRaw_Calib_Global | None | 18.49 | 81.51 | 33058.49 | -27137.64 | -17.95 |
+| 4b. Bottom-Up Total Store (7D) | v4_DirectRaw_Calib_ABC | None | 18.82 | 81.18 | 33507.58 | -27722.27 | -18.34 |
+| 4b. Bottom-Up Total Store (7D) | v4_DirectRaw_Calib_Affine | None | 19.83 | 80.17 | 35085.39 | -29405.48 | -19.45 |
+| 4b. Bottom-Up Total Store (7D) | v4_DirectCap_Calib_ABC | None | 20.11 | 79.89 | 35564.17 | -29997.39 | -19.84 |
+| 4b. Bottom-Up Total Store (7D) | v3_Direct_7D_Capped_P95 (Base) | None | 25.36 | 74.64 | 42672.57 | -38329.08 | -25.36 |
+| 4b. Bottom-Up Total Store (7D) | v4_Pooled_Calib_ABC_H | None | 28.76 | 71.24 | 47801.52 | -43467.46 | -28.76 |
+| 4b. Bottom-Up Total Store (7D) | v4_Pooled_Calib_H1_H7 | None | 28.78 | 71.22 | 47832.67 | -43502.34 | -28.78 |
+| 4b. Bottom-Up Total Store (7D) | v4_Pooled_Calib_Affine | None | 37.64 | 62.36 | 60234.63 | -56892.46 | -37.64 |
