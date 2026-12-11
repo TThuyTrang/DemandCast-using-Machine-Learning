@@ -1,39 +1,52 @@
-# SKU Accuracy Frontier (v3 Retail Core): 7D vs. 14D vs. 28D & Phân tầng Ổn định AX
+# SKU Accuracy Frontier (`v3.0_clean`): 7D vs. 14D vs. 28D & Phân tầng Ổn định AX
 
-- **Top 50 Canonical SKUs (Direct):** Daily = `38.42%` $ightarrow$ 7D = `65.45%` $ightarrow$ 14D = `67.54%` $ightarrow$ 28D = `56.07%`.
-- **Top 50 — Nhóm AX (3 SKUs, $CV \le 0.50$ trên Train):** Daily = `62.27%` $ightarrow$ 7D = `84.63%` $ightarrow$ 14D = `85.55%` $ightarrow$ 28D = `66.94%`.
-- **Active Retail Catalog (959 SKUs):** Daily = `30.07%` $ightarrow$ 7D = `61.61%` $ightarrow$ 14D = `63.86%` $ightarrow$ 28D = `56.30%`.
+- **Dữ liệu đầu vào (Read-Only):** `data/2_silver/silver_sales.parquet` & `data/3_gold/gold_sku_daily.parquet` (`3,837` Active Retail SKUs, `48` `FEATURE_COLS`).
+- **Top 50 Canonical SKUs (Direct):** Daily = `28.81%` → 7D = `55.71%` → 14D = `59.53%` → 28D = `60.87%`.
+- **Top 50 — Nhóm AX (14 SKUs, CV ≤ 0.50 trên Train):** Daily = `39.13%` → 7D = `69.41%` → 14D = `71.00%` → 28D = `68.08%`.
+- **Active Retail Catalog (3,837 SKUs):** Daily = `10.14%` → 7D = `44.23%` → 14D = `51.69%` → 28D = `56.27%`.
 
 ## Bảng Tổng Hợp Đầy Đủ (`sku_accuracy_frontier_summary.csv`)
 | granularity | horizon_days | method | n_skus | n_windows | mean_actual | wape_pct | accuracy_pct | rmse | mean_bias_units | relative_bias_pct |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Active Retail Catalog (959 SKUs) | 1 | v3_XGB_Tweedie_Daily | 959 | 187964 | 20.27 | 69.93 | 30.07 | 34.72 | -3.31 | -16.34 |
-| Active Retail Catalog (959 SKUs) | 7 | Direct_7D_Tweedie | 959 | 26852 | 141.92 | 38.39 | 61.61 | 117.64 | -13.52 | -9.52 |
-| Active Retail Catalog (959 SKUs) | 14 | RolledUp_from_Direct_7D | 959 | 1918 | 262.91 | 29.69 | 70.31 | 175.65 | -25.33 | -9.63 |
-| Active Retail Catalog (959 SKUs) | 14 | Direct_14D_Tweedie | 959 | 20139 | 281.8 | 36.14 | 63.86 | 215.67 | -57.68 | -20.47 |
-| Active Retail Catalog (959 SKUs) | 28 | RolledUp_from_Direct_7D | 959 | 959 | 525.81 | 20.9 | 79.1 | 280.25 | -50.65 | -9.63 |
-| Active Retail Catalog (959 SKUs) | 28 | Direct_28D_Tweedie | 959 | 6713 | 567.67 | 43.7 | 56.3 | 528.86 | -193.39 | -34.07 |
-| Top 50 Canonical SKUs | 1 | v3_XGB_Tweedie_Daily | 50 | 9800 | 105.32 | 61.58 | 38.42 | 115.01 | -22.37 | -21.24 |
-| Top 50 Canonical SKUs | 7 | Direct_7D_Tweedie | 50 | 1400 | 737.21 | 34.55 | 65.45 | 391.19 | -117.7 | -15.97 |
-| Top 50 Canonical SKUs | 14 | RolledUp_from_Direct_7D | 50 | 100 | 1379.73 | 28.69 | 71.31 | 608.21 | -219.71 | -15.92 |
-| Top 50 Canonical SKUs | 14 | Direct_14D_Tweedie | 50 | 1050 | 1460.85 | 32.46 | 67.54 | 706.92 | -335.31 | -22.95 |
-| Top 50 Canonical SKUs | 28 | RolledUp_from_Direct_7D | 50 | 50 | 2759.46 | 21.19 | 78.81 | 1021.1 | -439.42 | -15.92 |
-| Top 50 Canonical SKUs | 28 | Direct_28D_Tweedie | 50 | 350 | 2948.84 | 43.93 | 56.07 | 1776.85 | -1217.17 | -41.28 |
-| Top 50 — Nhóm AX (CV ≤ 0.50) | 1 | v3_XGB_Tweedie_Daily | 3 | 588 | 114.41 | 37.73 | 62.27 | 76.41 | -8.29 | -7.25 |
-| Top 50 — Nhóm AX (CV ≤ 0.50) | 7 | Direct_7D_Tweedie | 3 | 84 | 800.87 | 15.37 | 84.63 | 166.83 | -42.18 | -5.27 |
-| Top 50 — Nhóm AX (CV ≤ 0.50) | 14 | Direct_14D_Tweedie | 3 | 63 | 1588.1 | 14.45 | 85.55 | 306.02 | -201.62 | -12.7 |
-| Top 50 — Nhóm AX (CV ≤ 0.50) | 14 | RolledUp_from_Direct_7D | 3 | 6 | 1592.5 | 14.5 | 85.5 | 284.02 | -142.48 | -8.95 |
-| Top 50 — Nhóm AX (CV ≤ 0.50) | 28 | RolledUp_from_Direct_7D | 3 | 3 | 3185.0 | 8.95 | 91.05 | 287.42 | -284.97 | -8.95 |
-| Top 50 — Nhóm AX (CV ≤ 0.50) | 28 | Direct_28D_Tweedie | 3 | 21 | 3203.48 | 33.06 | 66.94 | 1178.73 | -1059.13 | -33.06 |
-| Top 50 — Nhóm AY (0.50 < CV ≤ 1.00) | 1 | v3_XGB_Tweedie_Daily | 38 | 7448 | 100.45 | 57.95 | 42.05 | 91.22 | -19.13 | -19.05 |
-| Top 50 — Nhóm AY (0.50 < CV ≤ 1.00) | 7 | Direct_7D_Tweedie | 38 | 1064 | 703.14 | 31.31 | 68.69 | 328.22 | -101.39 | -14.42 |
-| Top 50 — Nhóm AY (0.50 < CV ≤ 1.00) | 14 | Direct_14D_Tweedie | 38 | 798 | 1396.93 | 31.4 | 68.6 | 626.17 | -322.83 | -23.11 |
-| Top 50 — Nhóm AY (0.50 < CV ≤ 1.00) | 28 | Direct_28D_Tweedie | 38 | 266 | 2812.55 | 41.83 | 58.17 | 1610.67 | -1139.66 | -40.52 |
-| Top 50 — Nhóm AZ (CV > 1.00) | 1 | v3_XGB_Tweedie_Daily | 9 | 1764 | 122.84 | 81.48 | 18.52 | 190.82 | -40.75 | -33.18 |
-| Top 50 — Nhóm AZ (CV > 1.00) | 7 | Direct_7D_Tweedie | 9 | 252 | 859.85 | 51.68 | 48.32 | 621.3 | -211.75 | -24.63 |
-| Top 50 — Nhóm AZ (CV > 1.00) | 14 | Direct_14D_Tweedie | 9 | 189 | 1688.3 | 41.82 | 58.18 | 1043.82 | -432.53 | -25.62 |
-| Top 50 — Nhóm AZ (CV > 1.00) | 28 | Direct_28D_Tweedie | 9 | 63 | 3439.4 | 54.55 | 45.45 | 2474.52 | -1597.08 | -46.44 |
-| Top 50 — Top-15 Ổn định nhất | 1 | v3_XGB_Tweedie_Daily | 15 | 2940 | 91.83 | 52.5 | 47.5 | 75.21 | -7.08 | -7.71 |
-| Top 50 — Top-15 Ổn định nhất | 7 | Direct_7D_Tweedie | 15 | 420 | 642.82 | 24.98 | 75.02 | 216.55 | -27.35 | -4.25 |
-| Top 50 — Top-15 Ổn định nhất | 14 | Direct_14D_Tweedie | 15 | 315 | 1265.91 | 23.52 | 76.48 | 380.74 | -161.45 | -12.75 |
-| Top 50 — Top-15 Ổn định nhất | 28 | Direct_28D_Tweedie | 15 | 105 | 2571.29 | 34.15 | 65.85 | 1108.03 | -834.96 | -32.47 |
+| Active Retail Catalog (3,837 SKUs) | 1 | v3_XGB_Pooled_Daily | 3837 | 752052 | 5.63 | 89.86 | 10.14 | 22.49 | -0.91 | -16.21 |
+| Active Retail Catalog (3,837 SKUs) | 7 | v3_Direct_7D_Raw_Frozen | 3837 | 107436 | 39.4 | 55.22 | 44.78 | 75.18 | -4.83 | -12.25 |
+| Active Retail Catalog (3,837 SKUs) | 7 | Direct_7D_Tweedie | 3837 | 107436 | 39.4 | 55.77 | 44.23 | 76.07 | -4.19 | -10.63 |
+| Active Retail Catalog (3,837 SKUs) | 14 | RolledUp_from_Direct_7D | 3837 | 7674 | 78.53 | 43.09 | 56.91 | 138.46 | -11.26 | -14.34 |
+| Active Retail Catalog (3,837 SKUs) | 14 | RolledUp_from_v3_Raw_Frozen | 3837 | 7674 | 78.53 | 43.37 | 56.63 | 140.47 | -12.85 | -16.36 |
+| Active Retail Catalog (3,837 SKUs) | 14 | Direct_14D_Tweedie | 3837 | 80577 | 77.56 | 48.31 | 51.69 | 133.98 | -9.22 | -11.89 |
+| Active Retail Catalog (3,837 SKUs) | 28 | RolledUp_from_Direct_7D | 3837 | 3837 | 157.06 | 32.41 | 67.59 | 244.16 | -22.52 | -14.34 |
+| Active Retail Catalog (3,837 SKUs) | 28 | RolledUp_from_v3_Raw_Frozen | 3837 | 3837 | 157.06 | 32.98 | 67.02 | 248.07 | -25.7 | -16.36 |
+| Active Retail Catalog (3,837 SKUs) | 28 | Direct_28D_Tweedie | 3837 | 26859 | 157.58 | 43.73 | 56.27 | 255.24 | -27.67 | -17.56 |
+| Top 50 Canonical SKUs | 1 | v3_XGB_Pooled_Daily | 50 | 9800 | 64.52 | 71.19 | 28.81 | 93.69 | -17.66 | -27.37 |
+| Top 50 Canonical SKUs | 7 | v3_Direct_7D_Raw_Frozen | 50 | 1400 | 451.63 | 43.57 | 56.43 | 314.67 | -83.37 | -18.46 |
+| Top 50 Canonical SKUs | 7 | Direct_7D_Tweedie | 50 | 1400 | 451.63 | 44.29 | 55.71 | 325.07 | -88.37 | -19.57 |
+| Top 50 Canonical SKUs | 14 | RolledUp_from_Direct_7D | 50 | 100 | 919.54 | 38.59 | 61.41 | 640.77 | -260.34 | -28.31 |
+| Top 50 Canonical SKUs | 14 | RolledUp_from_v3_Raw_Frozen | 50 | 100 | 919.54 | 39.11 | 60.89 | 645.71 | -264.25 | -28.74 |
+| Top 50 Canonical SKUs | 14 | Direct_14D_Tweedie | 50 | 1050 | 893.64 | 40.47 | 59.53 | 607.23 | -205.27 | -22.97 |
+| Top 50 Canonical SKUs | 28 | RolledUp_from_Direct_7D | 50 | 50 | 1839.08 | 32.78 | 67.22 | 1186.22 | -520.69 | -28.31 |
+| Top 50 Canonical SKUs | 28 | RolledUp_from_v3_Raw_Frozen | 50 | 50 | 1839.08 | 33.57 | 66.43 | 1194.22 | -528.51 | -28.74 |
+| Top 50 Canonical SKUs | 28 | Direct_28D_Tweedie | 50 | 350 | 1806.54 | 39.13 | 60.87 | 1214.34 | -525.97 | -29.12 |
+| Top 50 — Nhóm AX (CV ≤ 0.50) | 1 | v3_XGB_Pooled_Daily | 14 | 2744 | 64.41 | 60.87 | 39.13 | 73.74 | -12.82 | -19.9 |
+| Top 50 — Nhóm AX (CV ≤ 0.50) | 7 | Direct_7D_Tweedie | 14 | 392 | 450.84 | 30.59 | 69.41 | 204.13 | -52.56 | -11.66 |
+| Top 50 — Nhóm AX (CV ≤ 0.50) | 7 | v3_Direct_7D_Raw_Frozen | 14 | 392 | 450.84 | 31.89 | 68.11 | 203.11 | -42.06 | -9.33 |
+| Top 50 — Nhóm AX (CV ≤ 0.50) | 14 | RolledUp_from_Direct_7D | 14 | 28 | 922.43 | 28.65 | 71.35 | 396.24 | -197.63 | -21.43 |
+| Top 50 — Nhóm AX (CV ≤ 0.50) | 14 | Direct_14D_Tweedie | 14 | 294 | 886.13 | 29.0 | 71.0 | 357.48 | -139.87 | -15.78 |
+| Top 50 — Nhóm AX (CV ≤ 0.50) | 14 | RolledUp_from_v3_Raw_Frozen | 14 | 28 | 922.43 | 30.65 | 69.35 | 414.0 | -206.24 | -22.36 |
+| Top 50 — Nhóm AX (CV ≤ 0.50) | 28 | RolledUp_from_Direct_7D | 14 | 14 | 1844.86 | 25.39 | 74.61 | 697.51 | -395.27 | -21.43 |
+| Top 50 — Nhóm AX (CV ≤ 0.50) | 28 | RolledUp_from_v3_Raw_Frozen | 14 | 14 | 1844.86 | 27.23 | 72.77 | 723.67 | -412.47 | -22.36 |
+| Top 50 — Nhóm AX (CV ≤ 0.50) | 28 | Direct_28D_Tweedie | 14 | 98 | 1803.38 | 31.92 | 68.08 | 752.49 | -403.85 | -22.39 |
+| Top 50 — Nhóm AY (0.50 < CV ≤ 1.00) | 1 | v3_XGB_Pooled_Daily | 30 | 5880 | 61.3 | 77.27 | 22.73 | 98.09 | -16.32 | -26.63 |
+| Top 50 — Nhóm AY (0.50 < CV ≤ 1.00) | 7 | v3_Direct_7D_Raw_Frozen | 30 | 840 | 429.11 | 49.43 | 50.57 | 338.21 | -83.83 | -19.54 |
+| Top 50 — Nhóm AY (0.50 < CV ≤ 1.00) | 7 | Direct_7D_Tweedie | 30 | 840 | 429.11 | 50.33 | 49.67 | 343.6 | -80.74 | -18.82 |
+| Top 50 — Nhóm AY (0.50 < CV ≤ 1.00) | 14 | Direct_14D_Tweedie | 30 | 630 | 845.81 | 44.38 | 55.62 | 624.07 | -178.48 | -21.1 |
+| Top 50 — Nhóm AY (0.50 < CV ≤ 1.00) | 28 | Direct_28D_Tweedie | 30 | 210 | 1716.43 | 39.67 | 60.33 | 1219.48 | -477.89 | -27.84 |
+| Top 50 — Nhóm AZ (CV > 1.00) | 1 | v3_XGB_Pooled_Daily | 6 | 1176 | 80.87 | 67.34 | 32.66 | 111.18 | -35.66 | -44.09 |
+| Top 50 — Nhóm AZ (CV > 1.00) | 7 | v3_Direct_7D_Raw_Frozen | 6 | 168 | 566.11 | 43.08 | 56.92 | 396.21 | -177.44 | -31.34 |
+| Top 50 — Nhóm AZ (CV > 1.00) | 7 | Direct_7D_Tweedie | 6 | 168 | 566.11 | 46.85 | 53.15 | 439.4 | -210.08 | -37.11 |
+| Top 50 — Nhóm AZ (CV > 1.00) | 14 | Direct_14D_Tweedie | 6 | 126 | 1150.32 | 46.69 | 53.31 | 909.56 | -491.82 | -42.75 |
+| Top 50 — Nhóm AZ (CV > 1.00) | 28 | Direct_28D_Tweedie | 6 | 42 | 2264.45 | 50.5 | 49.5 | 1879.28 | -1051.38 | -46.43 |
+| Top 50 — Top-15 Ổn định nhất | 1 | v3_XGB_Pooled_Daily | 15 | 2940 | 66.23 | 62.78 | 37.22 | 86.65 | -13.0 | -19.63 |
+| Top 50 — Top-15 Ổn định nhất | 7 | Direct_7D_Tweedie | 15 | 420 | 463.6 | 33.31 | 66.69 | 244.38 | -53.3 | -11.5 |
+| Top 50 — Top-15 Ổn định nhất | 7 | v3_Direct_7D_Raw_Frozen | 15 | 420 | 463.6 | 34.21 | 65.79 | 241.94 | -44.67 | -9.64 |
+| Top 50 — Top-15 Ổn định nhất | 14 | Direct_14D_Tweedie | 15 | 315 | 903.17 | 31.13 | 68.87 | 393.57 | -128.74 | -14.25 |
+| Top 50 — Top-15 Ổn định nhất | 28 | Direct_28D_Tweedie | 15 | 105 | 1854.38 | 31.88 | 68.12 | 758.38 | -406.32 | -21.91 |
