@@ -1,0 +1,10 @@
+scope,policy,n_skus,total_28d_demand_units,fill_rate_pct,csl_achieved_pct,stockout_lost_units,stockout_lost_revenue_gbp,avg_ending_inventory_value_gbp,post_peak_ending_inventory_value_gbp,mid_cycle_topups_triggered
+"Active Retail Catalog (3,837 SKUs)",Static Naive ROP,3837,602657.0,78.2,89.95,131407.4,244735.96,474553.33,490439.33,0
+"Active Retail Catalog (3,837 SKUs)",Dynamic ML ROP Base (v3_Direct_7D_Raw),3837,602657.0,89.44,93.2,63613.9,119904.79,361604.99,398295.21,0
+"Active Retail Catalog (3,837 SKUs)",Seasonal Asymmetric ML ROP,3837,602657.0,90.4,90.66,57852.9,96121.69,360387.14,385249.26,337
+Group A Core SKUs (AX/AY/AZ — 984 SKUs),Static Naive ROP,984,400454.0,83.28,90.42,66969.4,155491.79,327504.23,340450.74,0
+Group A Core SKUs (AX/AY/AZ — 984 SKUs),Dynamic ML ROP Base (v3_Direct_7D_Raw),984,400454.0,90.22,91.39,39171.8,87340.47,231470.18,258249.47,0
+Group A Core SKUs (AX/AY/AZ — 984 SKUs),Seasonal Asymmetric ML ROP,984,400454.0,94.66,94.49,21383.7,45557.02,288194.41,304431.73,337
+Top 50 Canonical SKUs,Static Naive ROP,50,91954.0,88.35,87.5,10709.5,18418.46,29271.71,30664.02,0
+Top 50 Canonical SKUs,Dynamic ML ROP Base (v3_Direct_7D_Raw),50,91954.0,90.59,85.0,8651.8,13699.64,21944.97,23710.3,0
+Top 50 Canonical SKUs,Seasonal Asymmetric ML ROP,50,91954.0,96.09,89.5,3596.5,4044.57,28574.44,27499.78,30
